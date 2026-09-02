@@ -11,7 +11,8 @@ import '../../models/backup_block_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/dashboard_provider.dart';
 import '../../services/agent_log.dart';
-import '../../services/agent_scheduler_service.dart' show AgentState;
+import '../../services/agent_scheduler_service.dart'
+    show AgentState, BackupRunResult;
 import '../../theme/app_theme.dart';
 
 /// Compact tray popover for the Windows desktop agent.
@@ -155,14 +156,116 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
     if (result != null) _controller.setInterval(result);
   }
 
+  /// Deletes a quarantined file from disk, after an explicit confirmation.
+  ///
+  /// Irreversible and outside the app's own data, so it names the file and
+  /// says plainly that it is not a recycle-bin move. The Supabase quarantine
+  /// record is untouched, so the console still shows the incident afterwards.
+  Future<void> _confirmDeleteQuarantined(String path) async {
+    final String name = path.split(RegExp(r'[\\/]')).last;
+
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: const Text('Delete this file?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SelectableText(
+              name,
+              style: const TextStyle(
+                fontFamily: 'Consolas',
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              path,
+              style: const TextStyle(
+                fontSize: 11,
+                color: FortiColors.textMuted,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'This permanently removes the file from your computer. It is '
+              'not moved to the Recycle Bin, and it was never uploaded, so '
+              'there is no backup copy to restore it from.',
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.5,
+                color: FortiColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: FortiColors.danger,
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Delete permanently'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    final bool ok = await _controller.deleteQuarantinedFile(path);
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok ? 'Deleted $name' : (_controller.errorMessage ?? 'Delete failed'),
+        ),
+        backgroundColor: ok ? null : FortiColors.danger,
+      ),
+    );
+  }
+
   Future<void> _editPassphrase() async {
     final TextEditingController ctrl = TextEditingController();
     bool obscure = true;
+    bool busy = false;
+    String? dialogError;
 
-    final String? result = await showDialog<String>(
+    // Returns true only once the passphrase has been validated and installed.
+    // Validation happens inside the dialog rather than after it closes, so the
+    // Save button can show progress and a rejected passphrase can be corrected
+    // in place instead of reopening the dialog from scratch.
+    final bool? saved = await showDialog<bool>(
       context: context,
+      barrierDismissible: false,
       builder: (BuildContext context) => StatefulBuilder(
         builder: (BuildContext context, StateSetter setDialogState) {
+          Future<void> submit() async {
+            if (busy) return;
+            setDialogState(() {
+              busy = true;
+              dialogError = null;
+            });
+            final bool ok = await _controller.setSecretKey(ctrl.text);
+            if (!context.mounted) return;
+            if (ok) {
+              Navigator.of(context).pop(true);
+              return;
+            }
+            setDialogState(() {
+              busy = false;
+              dialogError =
+                  _controller.errorMessage ?? 'Could not save passphrase.';
+            });
+          }
+
           return AlertDialog(
             title: const Text('Encryption passphrase'),
             content: Column(
@@ -173,7 +276,8 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
                   controller: ctrl,
                   autofocus: true,
                   obscureText: obscure,
-                  onSubmitted: (String v) => Navigator.of(context).pop(v),
+                  enabled: !busy,
+                  onSubmitted: (_) => submit(),
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.key_outlined, size: 18),
                     suffixIcon: IconButton(
@@ -183,28 +287,59 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
                             : Icons.visibility_off_outlined,
                         size: 18,
                       ),
-                      onPressed: () =>
-                          setDialogState(() => obscure = !obscure),
+                      onPressed: busy
+                          ? null
+                          : () => setDialogState(() => obscure = !obscure),
                     ),
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Used to derive the AES-256 key. Never sent anywhere, and '
-                  'not recoverable if lost - the same passphrase is needed '
-                  'later to restore.',
-                  style: TextStyle(fontSize: 11.5, color: FortiColors.textMuted),
-                ),
+                if (busy)
+                  const Text(
+                    'Deriving your AES-256 key… this takes a moment.',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: FortiColors.textSecondary,
+                    ),
+                  )
+                else if (dialogError != null)
+                  Text(
+                    dialogError!,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: FortiColors.danger,
+                    ),
+                  )
+                else
+                  const Text(
+                    'Used to derive the AES-256 key. Never sent anywhere, and '
+                    'not recoverable if lost - the same passphrase is needed '
+                    'later to restore.',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: FortiColors.textMuted,
+                    ),
+                  ),
               ],
             ),
             actions: <Widget>[
               TextButton(
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed:
+                    busy ? null : () => Navigator.of(context).pop(false),
                 child: const Text('Cancel'),
               ),
               FilledButton(
-                onPressed: () => Navigator.of(context).pop(ctrl.text),
-                child: const Text('Save'),
+                onPressed: busy ? null : submit,
+                child: busy
+                    ? const SizedBox(
+                        height: 16,
+                        width: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: FortiColors.canvas,
+                        ),
+                      )
+                    : const Text('Save'),
               ),
             ],
           );
@@ -212,24 +347,12 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
       ),
     );
 
-    if (result == null) return;
+    if (!mounted || saved != true) return;
 
-    final bool ok = _controller.setSecretKey(result);
-    if (!mounted) return;
-
-    if (ok) {
-      if (_controller.isPaused) _controller.resumeScheduler();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Passphrase saved. Agent armed.')),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(_controller.errorMessage ?? 'Could not save passphrase.'),
-          backgroundColor: FortiColors.danger,
-        ),
-      );
-    }
+    if (_controller.isPaused) _controller.resumeScheduler();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Passphrase saved. Agent armed.')),
+    );
   }
 
   @override
@@ -249,7 +372,10 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   if (controller.hasAlert) ...<Widget>[
-                    _AlertBanner(controller: controller),
+                    _AlertBanner(
+                      controller: controller,
+                      onDelete: _confirmDeleteQuarantined,
+                    ),
                     const SizedBox(height: 16),
                   ],
                   _StatusHero(controller: controller),
@@ -277,6 +403,10 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
                   ),
                   const SizedBox(height: 12),
                   _AgentStats(dash: dash),
+                  if (controller.lastResult != null) ...<Widget>[
+                    const SizedBox(height: 12),
+                    _ChangesTile(result: controller.lastResult!),
+                  ],
                   const SizedBox(height: 18),
                   FilledButton.icon(
                     onPressed: (running || !controller.hasSecretKey)
@@ -422,13 +552,33 @@ class _TitleBar extends StatelessWidget {
 }
 
 /// Red banner shown while a run is halted on a suspected ransomware block.
+/// Quarantine banner: what was caught, and what to do about it.
+///
+/// Lists every isolated file by its real on-disk name, because the operator's
+/// next action happens in Explorer and a truncated absolute path is useless
+/// for that. The full path is still shown, smaller, so the file can actually
+/// be found.
 class _AlertBanner extends StatelessWidget {
-  const _AlertBanner({required this.controller});
+  const _AlertBanner({required this.controller, required this.onDelete});
 
   final AgentController controller;
+  final Future<void> Function(String path) onDelete;
+
+  static String _fileName(String path) {
+    final List<String> parts = path.split(RegExp(r'[\\/]'));
+    return parts.isEmpty ? path : parts.last;
+  }
+
+  static String _folder(String path) {
+    final int cut = path.lastIndexOf(RegExp(r'[\\/]'));
+    return cut <= 0 ? path : path.substring(0, cut);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<String> paths = controller.quarantinedPaths;
+    final int n = paths.length;
+
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -447,10 +597,12 @@ class _AlertBanner extends StatelessWidget {
                 color: FortiColors.danger,
               ),
               const SizedBox(width: 8),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Ransomware signature detected',
-                  style: TextStyle(
+                  n <= 1
+                      ? 'Suspicious file quarantined'
+                      : '$n suspicious files quarantined',
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: FortiColors.danger,
@@ -459,16 +611,74 @@ class _AlertBanner extends StatelessWidget {
               ),
             ],
           ),
-          if (controller.alertPath != null) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(
-              controller.alertPath!,
-              style: const TextStyle(
-                fontSize: 11.5,
-                fontFamily: 'Consolas',
-                color: FortiColors.textSecondary,
+          const SizedBox(height: 4),
+          const Text(
+            'Kept out of the cloud so it cannot overwrite good backups. '
+            'Everything else in the folder was backed up normally.',
+            style: TextStyle(
+              fontSize: 11,
+              height: 1.45,
+              color: FortiColors.textSecondary,
+            ),
+          ),
+          for (final String path in paths) ...<Widget>[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: FortiColors.canvas.withValues(alpha: 0.5),
+                borderRadius: BorderRadius.circular(8),
               ),
-              overflow: TextOverflow.ellipsis,
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        // The name, in full and never ellipsised - this is
+                        // what the operator looks for on disk.
+                        SelectableText(
+                          _fileName(path),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'Consolas',
+                            color: FortiColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _folder(path),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            color: FortiColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Tooltip(
+                    message: 'Delete this file from your computer',
+                    child: IconButton(
+                      icon: const Icon(Icons.delete_outline, size: 18),
+                      color: FortiColors.danger,
+                      onPressed: () => onDelete(path),
+                    ),
+                  ),
+                  Tooltip(
+                    message: 'Leave the file alone and stop warning me',
+                    child: IconButton(
+                      icon: const Icon(Icons.notifications_off_outlined,
+                          size: 17),
+                      color: FortiColors.textMuted,
+                      onPressed: () => controller.dismissQuarantined(path),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
           const SizedBox(height: 10),
@@ -476,7 +686,7 @@ class _AlertBanner extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: OutlinedButton(
               onPressed: controller.acknowledgeAlert,
-              child: const Text('Acknowledge'),
+              child: Text(n > 1 ? 'Dismiss all' : 'Acknowledge'),
             ),
           ),
         ],
@@ -780,6 +990,143 @@ class _CountdownTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// What changed in the watch folder on the last completed run.
+///
+/// Backups are additive, so a deleted file produces no event of its own - it
+/// simply stops appearing in new snapshots. That is correct (older restore
+/// points must keep it) but invisible, and an operator who deletes something
+/// and then runs a backup reasonably expects the agent to acknowledge it.
+/// This is that acknowledgement.
+class _ChangesTile extends StatelessWidget {
+  const _ChangesTile({required this.result});
+
+  final BackupRunResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool quiet = !result.hasChanges;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: <Widget>[
+            Icon(
+              quiet ? Icons.check_circle_outline : Icons.difference_outlined,
+              size: 18,
+              color: quiet ? FortiColors.success : FortiColors.accent,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  const Text(
+                    'SINCE LAST BACKUP',
+                    style: TextStyle(
+                      fontSize: 9.5,
+                      letterSpacing: 1.1,
+                      fontWeight: FontWeight.w600,
+                      color: FortiColors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if (quiet)
+                    const Text(
+                      'No changes detected',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: FortiColors.textSecondary,
+                      ),
+                    )
+                  else
+                    Wrap(
+                      spacing: 14,
+                      runSpacing: 2,
+                      children: <Widget>[
+                        if (result.addedPaths.isNotEmpty)
+                          _ChangeCount(
+                            count: result.addedPaths.length,
+                            label: 'added',
+                            color: FortiColors.success,
+                          ),
+                        if (result.modifiedPaths.isNotEmpty)
+                          _ChangeCount(
+                            count: result.modifiedPaths.length,
+                            label: 'changed',
+                            color: FortiColors.info,
+                          ),
+                        if (result.removedPaths.isNotEmpty)
+                          _ChangeCount(
+                            count: result.removedPaths.length,
+                            label: 'removed',
+                            color: FortiColors.warning,
+                          ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
+            if (!quiet)
+              Tooltip(
+                // The paths themselves matter more than the counts when
+                // something unexpected moved, but there is no room for them
+                // in a tray-sized window.
+                message: <String>[
+                  ...result.addedPaths.map((String p) => '+ $p'),
+                  ...result.modifiedPaths.map((String p) => '~ $p'),
+                  ...result.removedPaths.map((String p) => '- $p'),
+                ].take(20).join('\n'),
+                child: const Icon(
+                  Icons.info_outline,
+                  size: 15,
+                  color: FortiColors.textMuted,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChangeCount extends StatelessWidget {
+  const _ChangeCount({
+    required this.count,
+    required this.label,
+    required this.color,
+  });
+
+  final int count;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          '$count',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
+        ),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            color: FortiColors.textSecondary,
+          ),
+        ),
+      ],
     );
   }
 }

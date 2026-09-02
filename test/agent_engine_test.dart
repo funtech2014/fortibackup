@@ -5,6 +5,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:fortibackup/models/snapshot_model.dart';
+import 'package:fortibackup/services/agent_scheduler_service.dart';
 import 'package:fortibackup/services/block_splitter_service.dart';
 import 'package:fortibackup/services/crypto_service.dart';
 import 'package:fortibackup/services/entropy_service.dart';
@@ -347,6 +349,136 @@ void main() {
 
       expect(seen.length, 3);
       expect(seen.map((BlockResult b) => b.index), <int>[0, 1, 2]);
+    });
+  });
+
+  group('AgentSchedulerService manifest', () {
+    late Directory root;
+
+    setUp(() async {
+      // Deliberately NOT Directory.systemTemp: on Windows that resolves under
+      // AppData\Local\Temp, which `_isIgnored` excludes by design, so every
+      // fixture file would be skipped and the run would find nothing.
+      root = await Directory.current.createTemp('forti_manifest_');
+    });
+
+    tearDown(() async {
+      if (root.existsSync()) await root.delete(recursive: true);
+    });
+
+    /// The per-file manifest was silently never written: `_recordSnapshot`
+    /// built its Snapshot without `files:`, so every snapshot stored `[]` and
+    /// `hasFileManifest` was always false. Restores quietly fell back to
+    /// grouping blocks by source path. Nothing failed loudly, which is exactly
+    /// why it survived - so this asserts on the manifest directly.
+    test('a run records one manifest entry per file, with relative paths',
+        () async {
+      final Directory nested = Directory('${root.path}${Platform.pathSeparator}reports')
+        ..createSync(recursive: true);
+      File('${root.path}${Platform.pathSeparator}notes.txt')
+          .writeAsBytesSync(_prose(9000));
+      File('${nested.path}${Platform.pathSeparator}q3.txt')
+          .writeAsBytesSync(_prose(5000));
+
+      final AgentSchedulerService scheduler = AgentSchedulerService(
+        deviceName: 'TEST-PC',
+      );
+      addTearDown(scheduler.dispose);
+      scheduler.secretKey = 'a-perfectly-fine-passphrase';
+      await scheduler.setTargetDirectory(root.path);
+
+      final BackupRunResult? result = await scheduler.startBackupNow();
+
+      expect(result, isNotNull);
+      expect(result!.files, hasLength(2));
+
+      final List<String> paths =
+          result.files.map((SnapshotFile f) => f.relativePath).toList()..sort();
+      expect(paths, <String>['notes.txt', 'reports/q3.txt']);
+
+      // Every block in the flat list must be accounted for by exactly one
+      // file, otherwise re-assembly would drop or duplicate content.
+      final int fromManifest = result.files
+          .fold(0, (int sum, SnapshotFile f) => sum + f.blockHashes.length);
+      expect(fromManifest, result.blockHashes.length);
+
+      for (final SnapshotFile f in result.files) {
+        expect(f.blockHashes, isNotEmpty);
+        expect(f.sizeBytes, greaterThan(0));
+        expect(f.relativePath, isNot(contains(r'\')));
+        expect(f.relativePath, isNot(startsWith('/')));
+      }
+    });
+
+    test('a suspicious file is isolated without costing the others their '
+        'backup', () async {
+      String at(String name) => '${root.path}${Platform.pathSeparator}$name';
+
+      // Named so it sorts first: if quarantine still aborted the loop, the
+      // clean files that follow would be the ones silently lost.
+      File(at('a_ransom.locked')).writeAsBytesSync(_random(80000));
+      File(at('b_report.txt')).writeAsBytesSync(_prose(4000));
+      File(at('c_notes.txt')).writeAsBytesSync(_prose(3000));
+
+      final AgentSchedulerService scheduler = AgentSchedulerService(
+        deviceName: 'TEST-PC',
+      );
+      addTearDown(scheduler.dispose);
+      scheduler.secretKey = 'a-perfectly-fine-passphrase';
+      await scheduler.setTargetDirectory(root.path);
+
+      final BackupRunResult? result = await scheduler.startBackupNow();
+
+      expect(result, isNotNull);
+      expect(result!.quarantinedPaths, hasLength(1));
+      expect(result.quarantinedPaths.single, contains('a_ransom.locked'));
+      expect(result.status, SnapshotStatus.flagged);
+
+      // The two clean files still got backed up.
+      expect(result.filesProcessed, 2);
+      final List<String> protected =
+          result.files.map((SnapshotFile f) => f.relativePath).toList()..sort();
+      expect(protected, <String>['b_report.txt', 'c_notes.txt']);
+
+      // The quarantined file is deliberately absent from the manifest: it was
+      // never uploaded, so a restore must not try to re-assemble it.
+      expect(
+        result.files.any((SnapshotFile f) =>
+            f.relativePath.contains('a_ransom')),
+        isFalse,
+      );
+    });
+
+    test('a second run reports files added, changed and removed', () async {
+      String at(String name) => '${root.path}${Platform.pathSeparator}$name';
+
+      File(at('keep.txt')).writeAsBytesSync(_prose(4000));
+      File(at('gone.txt')).writeAsBytesSync(_prose(3000));
+      File(at('edited.txt')).writeAsBytesSync(_prose(3500));
+
+      final AgentSchedulerService scheduler = AgentSchedulerService(
+        deviceName: 'TEST-PC',
+      );
+      addTearDown(scheduler.dispose);
+      scheduler.secretKey = 'a-perfectly-fine-passphrase';
+      await scheduler.setTargetDirectory(root.path);
+
+      final BackupRunResult? first = await scheduler.startBackupNow();
+      expect(first, isNotNull);
+      // Nothing to compare a first run against.
+      expect(first!.hasChanges, isFalse);
+
+      File(at('gone.txt')).deleteSync();
+      File(at('edited.txt')).writeAsBytesSync(_prose(6000));
+      File(at('fresh.txt')).writeAsBytesSync(_prose(2500));
+
+      final BackupRunResult? second = await scheduler.startBackupNow();
+
+      expect(second, isNotNull);
+      expect(second!.addedPaths, <String>['fresh.txt']);
+      expect(second.removedPaths, <String>['gone.txt']);
+      expect(second.modifiedPaths, <String>['edited.txt']);
+      expect(second.hasChanges, isTrue);
     });
   });
 }

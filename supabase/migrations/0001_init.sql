@@ -126,14 +126,22 @@ alter table quarantine_alerts enable row level security;
 alter table system_alerts enable row level security;
 alter table maintenance_runs enable row level security;
 
+-- Dropped first so this file can be re-run against a project that already
+-- has it applied: Postgres has no `create policy if not exists`, and without
+-- the drops a second run aborts on the first policy with error 42710.
+drop policy if exists "authenticated full access" on snapshots;
 create policy "authenticated full access" on snapshots
   for all to authenticated using (true) with check (true);
+drop policy if exists "authenticated full access" on backup_blocks;
 create policy "authenticated full access" on backup_blocks
   for all to authenticated using (true) with check (true);
+drop policy if exists "authenticated full access" on quarantine_alerts;
 create policy "authenticated full access" on quarantine_alerts
   for all to authenticated using (true) with check (true);
+drop policy if exists "authenticated full access" on system_alerts;
 create policy "authenticated full access" on system_alerts
   for all to authenticated using (true) with check (true);
+drop policy if exists "authenticated read" on maintenance_runs;
 create policy "authenticated read" on maintenance_runs
   for select to authenticated using (true);
 
@@ -141,8 +149,22 @@ create policy "authenticated read" on maintenance_runs
 -- Realtime - DashboardProvider streams these two tables live.
 -- ---------------------------------------------------------------------------
 
-alter publication supabase_realtime add table snapshots;
-alter publication supabase_realtime add table backup_blocks;
+-- `add table` errors if the table is already published, so each one is
+-- guarded to keep this file re-runnable.
+do $$ begin
+  alter publication supabase_realtime add table snapshots;
+exception when duplicate_object then null;
+end $$;
+
+do $$ begin
+  alter publication supabase_realtime add table backup_blocks;
+exception when duplicate_object then null;
+end $$;
+
+do $$ begin
+  alter publication supabase_realtime add table quarantine_alerts;
+exception when duplicate_object then null;
+end $$;
 
 -- ---------------------------------------------------------------------------
 -- Storage - one private bucket holding encrypted blocks at `{hash}.bin`.
@@ -152,9 +174,12 @@ insert into storage.buckets (id, name, public)
 values ('blocks', 'blocks', false)
 on conflict (id) do nothing;
 
+drop policy if exists "authenticated read blocks" on storage.objects;
 create policy "authenticated read blocks" on storage.objects
   for select to authenticated using (bucket_id = 'blocks');
+drop policy if exists "authenticated upload blocks" on storage.objects;
 create policy "authenticated upload blocks" on storage.objects
   for insert to authenticated with check (bucket_id = 'blocks');
+drop policy if exists "authenticated update blocks" on storage.objects;
 create policy "authenticated update blocks" on storage.objects
   for update to authenticated using (bucket_id = 'blocks');

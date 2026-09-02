@@ -23,22 +23,39 @@ create extension if not exists pg_cron;
 -- 1. Email + push alert on every new quarantine row.
 -- ---------------------------------------------------------------------------
 
+-- STOP: replace BOTH occurrences of <project-ref> below with your project's
+-- ref (the subdomain of your Project URL) before running this file. Left as
+-- the literal placeholder, net.http_post raises "Bad hostname" - and see the
+-- exception block below for why that used to be catastrophic rather than
+-- merely annoying.
+
 create or replace function public.notify_quarantine_alert() returns trigger
 language plpgsql as $$
 begin
-  perform net.http_post(
-    url := 'https://<project-ref>.supabase.co/functions/v1/send-quarantine-alert',
-    headers := '{"Content-type": "application/json"}'::jsonb,
-    body := jsonb_build_object(
-      'type', 'INSERT',
-      'table', 'quarantine_alerts',
-      'record', to_jsonb(NEW)
-    )
-  );
+  begin
+    perform net.http_post(
+      url := 'https://<project-ref>.supabase.co/functions/v1/send-quarantine-alert',
+      headers := '{"Content-type": "application/json"}'::jsonb,
+      body := jsonb_build_object(
+        'type', 'INSERT',
+        'table', 'quarantine_alerts',
+        'record', to_jsonb(NEW)
+      )
+    );
+  exception when others then
+    -- Never let a notification failure abort the insert. This trigger fires
+    -- on the row the agent writes when it detects ransomware; if the raise
+    -- propagates, the INSERT is rolled back and the threat is lost entirely -
+    -- a bad hostname, a DNS blip or an unreachable edge function would mean
+    -- detection silently stops reaching the console. Losing the email is an
+    -- acceptable failure. Losing the alert row is not.
+    raise warning 'quarantine alert notification failed: %', sqlerrm;
+  end;
   return NEW;
 end;
 $$;
 
+drop trigger if exists on_quarantine_alert_insert on quarantine_alerts;
 create trigger on_quarantine_alert_insert
   after insert on quarantine_alerts
   for each row

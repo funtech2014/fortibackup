@@ -120,7 +120,7 @@ class BlockSplitterService {
   final String blocksTable;
   final String quarantineTable;
 
-  /// Storage bucket; objects land at `{bucket}/{sha256}.bin`.
+  /// Storage bucket; objects land at `{bucket}/{user_id}/{sha256}.bin`.
   final String bucket;
   final double entropyThreshold;
 
@@ -419,7 +419,22 @@ class BlockSplitterService {
     }
   }
 
-  /// Uploads ciphertext to `{bucket}/{hash}.bin`.
+  /// Storage object name for a block, scoped to the signed-in account.
+  ///
+  /// The prefix is what keeps two accounts from destroying each other's data.
+  /// A block's name used to be derived from its content alone, so the same
+  /// file backed up by two people resolved to one object - and since each
+  /// account encrypts with its own passphrase, whoever uploaded second
+  /// overwrote the first account's ciphertext with bytes it could never
+  /// decrypt. The storage policies in 0007_per_account_isolation.sql enforce
+  /// this same prefix server-side.
+  String? _objectPath(String hash) {
+    final String? uid = _client?.auth.currentUser?.id;
+    if (uid == null) return null;
+    return '$uid/$hash.bin';
+  }
+
+  /// Uploads ciphertext to `{bucket}/{user_id}/{hash}.bin`.
   Future<void> _uploadBlock({
     required String hash,
     required Uint8List sealed,
@@ -428,10 +443,19 @@ class BlockSplitterService {
       _log.debug(_scope, 'Storage disabled, skipping upload of $hash');
       return;
     }
+    final String? path = _objectPath(hash);
+    if (path == null) {
+      _log.error(
+        _scope,
+        'Not signed in - refusing to upload $hash. Blocks are stored per '
+        'account and there is no account to store this one under.',
+      );
+      return;
+    }
     await _client!.storage
         .from(bucket)
         .uploadBinary(
-          '$hash.bin',
+          path,
           sealed,
           fileOptions: const FileOptions(
             contentType: 'application/octet-stream',
@@ -462,15 +486,18 @@ class BlockSplitterService {
       deviceName: deviceName,
     );
 
-    // The row id *is* the hash, so a concurrent writer racing us simply
-    // upserts into the same row rather than creating a duplicate.
+    // The row is keyed on (id, user_id) since 0007, so the conflict target
+    // has to name both - the hash alone is no longer unique across accounts.
+    // user_id is sent explicitly rather than left to the column default, so
+    // the value the RLS `with check` tests is the one we actually intended.
     await _client!.from(blocksTable).upsert(<String, Object?>{
       'id': hash,
+      'user_id': _client!.auth.currentUser?.id,
       ...block.toMap(),
       'ref_count': 1,
-      'storage_path': '$hash.bin',
+      'storage_path': _objectPath(hash),
       'last_seen_at': DateTime.now().toUtc().toIso8601String(),
-    });
+    }, onConflict: 'id,user_id');
   }
 
   /// Records a ransomware alert and marks the block quarantined.
@@ -488,6 +515,33 @@ class BlockSplitterService {
     );
 
     if (_client == null) return;
+
+    // These are two independent writes, each in its own try, and the block
+    // flag goes first on purpose. It used to share a single try with the
+    // alert insert below, which meant anything that made the alert fail -
+    // an RLS rejection, or a database trigger on quarantine_alerts erroring
+    // out - skipped the block upsert entirely. The console reads
+    // `backup_blocks.is_quarantined`, so the threat silently never appeared
+    // in the Threats tab even though the agent had correctly detected it and
+    // halted the file. Flagging the block is the safety-critical half: it is
+    // what marks the content unrestorable. The alert is a notification.
+    try {
+      await _client!.from(blocksTable).upsert(<String, Object?>{
+        'id': hash,
+        'user_id': _client!.auth.currentUser?.id,
+        'file_hash': hash,
+        'size_bytes': sizeBytes,
+        'is_quarantined': true,
+        'entropy_score': reading.score,
+        'created_at': DateTime.now().toUtc().toIso8601String(),
+        'source_path': sourcePath,
+        'device_name': deviceName,
+        'ref_count': 0,
+      }, onConflict: 'id,user_id');
+    } catch (e) {
+      _log.error(_scope, 'Failed to flag quarantined block: $e');
+    }
+
     try {
       await _client!.from(quarantineTable).insert(<String, Object?>{
         'file_hash': hash,
@@ -498,19 +552,6 @@ class BlockSplitterService {
         'threshold': reading.threshold,
         'classification': reading.classification,
         'resolved': false,
-      });
-
-      // Surface it in the blocks view too, flagged so it is never restored.
-      await _client!.from(blocksTable).upsert(<String, Object?>{
-        'id': hash,
-        'file_hash': hash,
-        'size_bytes': sizeBytes,
-        'is_quarantined': true,
-        'entropy_score': reading.score,
-        'created_at': DateTime.now().toUtc().toIso8601String(),
-        'source_path': sourcePath,
-        'device_name': deviceName,
-        'ref_count': 0,
       });
     } catch (e) {
       _log.error(_scope, 'Failed to record quarantine alert: $e');

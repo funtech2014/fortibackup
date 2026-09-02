@@ -17,5 +17,6 @@ alter table push_subscriptions enable row level security;
 -- signed-in tester can register a subscription, and the edge function
 -- (via the service-role key, which bypasses RLS entirely) fans out to all
 -- of them - there is no per-user ownership anywhere else in this app either.
+drop policy if exists "authenticated full access" on push_subscriptions;
 create policy "authenticated full access" on push_subscriptions
   for all to authenticated using (true) with check (true);

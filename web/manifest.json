@@ -1,12 +1,12 @@
 {
-    "name": "fortibackup",
-    "short_name": "fortibackup",
+    "name": "FortiBackup Console",
+    "short_name": "FortiBackup",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#06090F",
+    "theme_color": "#00E5C7",
+    "description": "Immutable, block-level backup with ransomware detection and one-click recovery.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

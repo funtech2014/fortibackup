@@ -564,7 +564,7 @@ class RecoveryService {
     }
   }
 
-  /// Pulls one encrypted block from `{bucket}/{hash}.bin`.
+  /// Pulls one encrypted block from `{bucket}/{user_id}/{hash}.bin`.
   Future<Uint8List> _downloadBlock(String hash) async {
     if (_client == null) {
       throw const RestoreFailure(
@@ -573,7 +573,17 @@ class RecoveryService {
       );
     }
 
-    final String path = '$hash.bin';
+    // Must mirror BlockSplitterService._objectPath: blocks live under the
+    // owning account's folder, so a restore can only ever read its own
+    // ciphertext (the storage policies enforce this server-side too).
+    final String? uid = _client!.auth.currentUser?.id;
+    if (uid == null) {
+      throw const RestoreFailure(
+        'You are signed out, so encrypted blocks cannot be downloaded. '
+        'Sign in and try the restore again.',
+      );
+    }
+    final String path = '$uid/$hash.bin';
     try {
       final Uint8List data = await _client!.storage
           .from(bucket)

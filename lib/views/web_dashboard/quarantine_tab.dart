@@ -440,31 +440,45 @@ class _AllClearPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      padding: const EdgeInsets.symmetric(vertical: 68, horizontal: 24),
-      child: Column(
-        children: <Widget>[
-          const IconBadge(
-            icon: Icons.shield_outlined,
-            color: FortiColors.success,
-            size: 60,
-          ),
-          const SizedBox(height: 22),
-          Text(
-            'Everything looks clean',
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            'Every file piece the agent scanned passed the ransomware check.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.6,
-              color: FortiColors.textSecondary,
+    // Stretched to the full content width so it lines up with the header card
+    // above it. Without this the parent Column's `crossAxisAlignment.start`
+    // lets the card shrink to its intrinsic width and sit against the left
+    // edge, which reads as a layout bug next to the full-width header.
+    return SizedBox(
+      width: double.infinity,
+      child: GlassCard(
+        padding: const EdgeInsets.symmetric(vertical: 68, horizontal: 24),
+        child: Column(
+          children: <Widget>[
+            const IconBadge(
+              icon: Icons.shield_outlined,
+              color: FortiColors.success,
+              size: 60,
             ),
-          ),
-        ],
+            const SizedBox(height: 22),
+            Text(
+              'Everything looks clean',
+              style: Theme.of(context).textTheme.headlineSmall,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 10),
+            // Capped so the sentence stays a readable measure instead of
+            // stretching across an ultrawide monitor.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Text(
+                'Every file piece the agent scanned passed the ransomware '
+                'check.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.6,
+                  color: FortiColors.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

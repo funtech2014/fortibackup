@@ -11,5 +11,6 @@
 -- DashboardProvider.purgeBlock now deletes the object first and the row
 -- second, so the invariant holds: no storage object outlives its index row.
 
+drop policy if exists "authenticated delete blocks" on storage.objects;
 create policy "authenticated delete blocks" on storage.objects
   for delete to authenticated using (bucket_id = 'blocks');

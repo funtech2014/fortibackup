@@ -32,6 +32,8 @@ quarantine email alert and a nightly storage cleanup job.
 2. Open the SQL editor and run [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql). This creates every table, the dedup RPC, row-level security policies, realtime publication, and the `blocks` storage bucket.
 3. In Project Settings -> API, copy the Project URL and the anon/publishable key into [`lib/supabase_options.dart`](lib/supabase_options.dart).
 4. `flutter pub get`, then run the app. Register an account (or use "Explore with sample data" on the login screen to browse the console with no backend at all).
+   *(Optional)* To browse a populated console before any agent has checked in, run [`supabase/seed/demo_data.sql`](supabase/seed/demo_data.sql) - it fabricates 5 devices, ~150 blocks, ~45 snapshots and the matching quarantine alerts. Metadata only: every dashboard renders, but a restore has no ciphertext to download. It is idempotent and only ever touches its own rows.
+   Undo it with [`supabase/seed/reset_data.sql`](supabase/seed/reset_data.sql), which removes the fabricated estate and leaves real agent rows alone (or wipes everything, if you uncomment Option B).
 5. *(Optional)* Deploy the email-alert and cleanup edge functions - see [`supabase/functions/README.md`](supabase/functions/README.md) and then [`supabase/migrations/0002_edge_triggers.sql`](supabase/migrations/0002_edge_triggers.sql). Skip this if you don't need the admin alert email or automatic orphan cleanup; the 5 objectives above all work without it.
 
 ## Running the desktop agent

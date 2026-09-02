@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fortibackup-config>
+  <agent>
+    <schedule-interval-hours>4</schedule-interval-hours>
+    <block-size-bytes>4194304</block-size-bytes>
+    <entropy-threshold>7.5</entropy-threshold>
+    <watch-debounce-seconds>30</watch-debounce-seconds>
+  </agent>
+  <exclusions>
+    <pattern glob="*.tmp" reason="transient" />
+    <pattern glob="~$*" reason="transient" />
+    <pattern glob="Thumbs.db" reason="transient" />
+    <pattern glob=".DS_Store" reason="transient" />
+    <pattern glob="*.partial" reason="transient" />
+    <pattern glob="node_modules/**" reason="transient" />
+    <pattern glob=".git/**" reason="transient" />
+    <pattern glob="*.lock" reason="transient" />
+    <pattern glob="desktop.ini" reason="transient" />
+  </exclusions>
+  <retention>
+    <tier name="hourly" keep-days="2" />
+    <tier name="daily" keep-days="30" />
+    <tier name="weekly" keep-days="180" />
+    <tier name="monthly" keep-days="1095" />
+    <tier name="yearly" keep-days="3650" />
+  </retention>
+</fortibackup-config>

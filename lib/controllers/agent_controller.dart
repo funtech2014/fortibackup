@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
 
@@ -79,7 +81,18 @@ class AgentController extends ChangeNotifier {
   List<AgentLogEntry> get logTail => List<AgentLogEntry>.unmodifiable(_logTail);
 
   /// True once a run has been halted by the ransomware heuristic.
-  bool get hasAlert => _progress.state == AgentState.alert;
+  /// Files isolated by the ransomware heuristic that are still on disk.
+  ///
+  /// Survives across runs on purpose: a quarantined file is not dealt with
+  /// until the operator actually removes it or waves it through, and the
+  /// previous behaviour of clearing the banner on the next run meant the
+  /// warning quietly disappeared while the file sat there.
+  final List<String> _quarantined = <String>[];
+
+  List<String> get quarantinedPaths => List<String>.unmodifiable(_quarantined);
+
+  bool get hasAlert =>
+      _progress.state == AgentState.alert || _quarantined.isNotEmpty;
 
   /// Path that tripped the heuristic, if any.
   String? get alertPath => _progress.quarantinedPath;
@@ -128,12 +141,22 @@ class AgentController extends ChangeNotifier {
   }
 
   /// Sets the passphrase after the fact, e.g. once the operator has signed in.
-  bool setSecretKey(String secretKey) {
+  /// Validates the passphrase, then arms the agent with it.
+  ///
+  /// The self-test derives a PBKDF2 key at 120k iterations and runs a full
+  /// encrypt/decrypt round trip. That is deliberately expensive, and on the
+  /// main isolate it blocked every frame for the duration - which is why the
+  /// UI appeared to freeze with no feedback. `Isolate.run` moves it off the
+  /// UI thread so a progress indicator can actually paint while it works.
+  Future<bool> setSecretKey(String secretKey) async {
     if (secretKey.isEmpty) {
       _fail('Passphrase cannot be empty.');
       return false;
     }
-    if (!CryptoService.selfTest(secretKey)) {
+    final bool passed = await Isolate.run(
+      () => CryptoService.selfTest(secretKey),
+    );
+    if (!passed) {
       _fail('Encryption self-test failed for the supplied passphrase.');
       return false;
     }
@@ -203,8 +226,50 @@ class AgentController extends ChangeNotifier {
   void acknowledgeAlert() {
     if (!hasAlert) return;
     _progress = _progress.copyWith(state: AgentState.idle);
+    _quarantined.clear();
     _log.info(_scope, 'Alert acknowledged by operator');
     notifyListeners();
+  }
+
+  /// Permanently deletes a quarantined file from the watch folder.
+  ///
+  /// Destructive, so the UI confirms first and names the file plainly. The
+  /// quarantine row in Supabase is left standing on purpose: the incident
+  /// stays auditable in the console after the file itself is gone.
+  Future<bool> deleteQuarantinedFile(String path) async {
+    try {
+      final File file = File(path);
+      if (file.existsSync()) {
+        await file.delete();
+        _log.info(_scope, 'Operator deleted quarantined file $path');
+      } else {
+        _log.warn(_scope, 'Quarantined file was already gone: $path');
+      }
+      _quarantined.remove(path);
+      if (_quarantined.isEmpty) {
+        _progress = _progress.copyWith(state: AgentState.idle);
+        _errorMessage = null;
+      }
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _fail('Could not delete $path: $e');
+      return false;
+    }
+  }
+
+  /// Leaves the file where it is but stops warning about it.
+  void dismissQuarantined(String path) {
+    if (!_quarantined.remove(path)) return;
+    if (_quarantined.isEmpty) {
+      _progress = _progress.copyWith(state: AgentState.idle);
+    }
+    _log.info(_scope, 'Operator dismissed quarantined file $path');
+    notifyListeners();
+  }
+
+  void _rememberQuarantined(String path) {
+    if (!_quarantined.contains(path)) _quarantined.add(path);
   }
 
   void clearError() {
@@ -217,15 +282,22 @@ class AgentController extends ChangeNotifier {
 
   void _onProgress(AgentProgress progress) {
     _progress = progress;
+    final String? flagged = progress.quarantinedPath;
+    if (flagged != null) _rememberQuarantined(flagged);
     notifyListeners();
   }
 
   void _onRunFinished(BackupRunResult result) {
     _lastResult = result;
+    for (final String path in result.quarantinedPaths) {
+      _rememberQuarantined(path);
+    }
     if (!result.isClean) {
+      final int n = result.quarantinedPaths.length;
+      // No longer "halted" - the rest of the folder is backed up regardless.
       _errorMessage =
-          'Backup halted: ${result.quarantinedPaths.length} file(s) '
-          'matched the ransomware heuristic.';
+          '$n file${n == 1 ? '' : 's'} quarantined. Everything else was '
+          'backed up.';
     }
     notifyListeners();
   }

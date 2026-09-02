@@ -115,6 +115,10 @@ class BackupRunResult {
     required this.logicalBytes,
     this.skippedFiles = const <String>[],
     this.quarantinedPaths = const <String>[],
+    this.files = const <SnapshotFile>[],
+    this.addedPaths = const <String>[],
+    this.removedPaths = const <String>[],
+    this.modifiedPaths = const <String>[],
   });
 
   final String snapshotId;
@@ -130,6 +134,28 @@ class BackupRunResult {
   /// Files that were locked, deleted or unreadable.
   final List<String> skippedFiles;
   final List<String> quarantinedPaths;
+
+  /// Per-file block ordering, in file order.
+  ///
+  /// A run's flat [blockHashes] concatenates every file's blocks with no
+  /// boundaries, so on its own it cannot say where one file ends and the next
+  /// begins. This is what lets a restore re-assemble byte-exact files, and
+  /// what makes each snapshot an honest record of which files existed at that
+  /// moment - including, by omission, the ones that had been deleted.
+  final List<SnapshotFile> files;
+
+  /// What changed in the watch folder since the previous run, by relative
+  /// path. All three are empty on a first run (nothing to compare against)
+  /// and on a halted run, where the manifest stops at the quarantined file
+  /// and everything after it would be misreported as deleted.
+  final List<String> addedPaths;
+  final List<String> removedPaths;
+  final List<String> modifiedPaths;
+
+  bool get hasChanges =>
+      addedPaths.isNotEmpty ||
+      removedPaths.isNotEmpty ||
+      modifiedPaths.isNotEmpty;
 
   Duration get duration => finishedAt.difference(startedAt);
 
@@ -189,6 +215,10 @@ class AgentSchedulerService {
   late String _deviceName;
   String? _targetDirectory;
   String _secretKey = '';
+
+  /// Manifest of the previous completed run, used to report what changed.
+  /// Null until a run has completed or one has been read back from Supabase.
+  List<SnapshotFile>? _lastManifest;
 
   Timer? _scheduleTimer;
   Timer? _debounceTimer;
@@ -383,6 +413,7 @@ class AgentSchedulerService {
     _log.info(_scope, 'Backup started on $root');
 
     final List<String> blockHashes = <String>[];
+    final List<SnapshotFile> manifest = <SnapshotFile>[];
     final List<String> skipped = <String>[];
     final List<String> quarantined = <String>[];
     int filesProcessed = 0;
@@ -439,12 +470,16 @@ class AgentSchedulerService {
           continue;
         }
 
-        blockHashes.addAll(report.blockHashes);
-        filesProcessed++;
-
-        // A quarantined block halts the whole run, not just the file: if one
-        // file is being encrypted by ransomware, the rest are next.
+        // A quarantined file is isolated and the run carries on. It used to
+        // `break` the whole loop, which meant one suspicious file silently
+        // cost every remaining file its backup - the opposite of what backup
+        // software should do when something is attacking the disk. Its hashes
+        // still join blockHashes so the console can badge this snapshot as
+        // flagged, but it is deliberately kept out of the manifest and the
+        // processed count: it was never protected, and a restore must not try
+        // to re-assemble it.
         if (report.halted) {
+          blockHashes.addAll(report.blockHashes);
           quarantined.add(file.path);
           _emit(
             _progress.copyWith(
@@ -454,10 +489,20 @@ class AgentSchedulerService {
           );
           _log.error(
             _scope,
-            'Run halted - ransomware signature in ${_short(file.path)}',
+            'Quarantined ${_short(file.path)} - continuing with the rest',
           );
-          break;
+          continue;
         }
+
+        blockHashes.addAll(report.blockHashes);
+        manifest.add(
+          SnapshotFile(
+            relativePath: _relativePath(root, file.path),
+            blockHashes: report.blockHashes,
+            sizeBytes: report.logicalBytes,
+          ),
+        );
+        filesProcessed++;
 
         _emit(
           _progress.copyWith(
@@ -475,6 +520,42 @@ class AgentSchedulerService {
         ? SnapshotStatus.success
         : SnapshotStatus.flagged;
 
+    // Only meaningful for a complete run: a halted one stops at the
+    // quarantined file, so every file after it is missing from the manifest
+    // and would look deleted.
+    List<String> added = const <String>[];
+    List<String> removed = const <String>[];
+    List<String> modified = const <String>[];
+    if (quarantined.isEmpty) {
+      final List<SnapshotFile>? previous = await _loadPreviousManifest();
+      if (previous != null) {
+        final Map<String, String> before = <String, String>{
+          for (final SnapshotFile f in previous)
+            f.relativePath: f.blockHashes.join(','),
+        };
+        final Map<String, String> after = <String, String>{
+          for (final SnapshotFile f in manifest)
+            f.relativePath: f.blockHashes.join(','),
+        };
+        added = after.keys.where((String k) => !before.containsKey(k)).toList()
+          ..sort();
+        removed = before.keys.where((String k) => !after.containsKey(k)).toList()
+          ..sort();
+        modified = after.keys
+            .where((String k) => before.containsKey(k) && before[k] != after[k])
+            .toList()
+          ..sort();
+        if (added.isNotEmpty || removed.isNotEmpty || modified.isNotEmpty) {
+          _log.info(
+            _scope,
+            'Changes since last run: ${added.length} added, '
+            '${removed.length} removed, ${modified.length} modified',
+          );
+        }
+      }
+    }
+    _lastManifest = manifest;
+
     final String snapshotId = _buildSnapshotId(startedAt);
     final BackupRunResult result = BackupRunResult(
       snapshotId: snapshotId,
@@ -488,6 +569,10 @@ class AgentSchedulerService {
       logicalBytes: logicalBytes,
       skippedFiles: skipped,
       quarantinedPaths: quarantined,
+      files: manifest,
+      addedPaths: added,
+      removedPaths: removed,
+      modifiedPaths: modified,
     );
 
     await _recordSnapshot(result);
@@ -550,6 +635,61 @@ class AgentSchedulerService {
     return files;
   }
 
+  /// The previous run's file manifest, or null when there is no previous run
+  /// to compare against.
+  ///
+  /// Read back from Supabase rather than kept only in memory, so the change
+  /// summary survives an agent restart - otherwise the first run after every
+  /// launch would report nothing, which is exactly when an operator most
+  /// wants to know what moved while the agent was off.
+  Future<List<SnapshotFile>?> _loadPreviousManifest() async {
+    if (_db == null) return _lastManifest;
+    try {
+      final List<dynamic> rows = await _db!
+          .from(snapshotsTable)
+          .select('files')
+          .eq('device_name', _deviceName)
+          .order('timestamp', ascending: false)
+          .limit(1);
+      if (rows.isEmpty) return _lastManifest;
+      final Map<String, dynamic> row = Map<String, dynamic>.from(
+        rows.first as Map<dynamic, dynamic>,
+      );
+      final List<dynamic> raw = row['files'] as List<dynamic>? ?? <dynamic>[];
+      return raw
+          .whereType<Map<dynamic, dynamic>>()
+          .map(
+            (Map<dynamic, dynamic> e) =>
+                SnapshotFile.fromMap(Map<String, dynamic>.from(e)),
+          )
+          .toList(growable: false);
+    } catch (e) {
+      _log.warn(_scope, 'Could not read previous manifest: $e');
+      return _lastManifest;
+    }
+  }
+
+  /// Path relative to the watch root, using forward slashes.
+  ///
+  /// Stored instead of the absolute path so a restore can rebuild the tree on
+  /// any machine without dragging the operator's home directory along with
+  /// it. Windows paths are compared case-insensitively, because the same
+  /// folder legitimately arrives as both `C:\Data` and `c:\data`.
+  String _relativePath(String root, String full) {
+    String rel = full;
+    if (full.length > root.length &&
+        full.toLowerCase().startsWith(root.toLowerCase())) {
+      rel = full.substring(root.length);
+    }
+    rel = rel.replaceAll(RegExp(r'[\\/]+'), '/');
+    while (rel.startsWith('/')) {
+      rel = rel.substring(1);
+    }
+    return rel.isEmpty
+        ? full.replaceAll(RegExp(r'[\\/]+'), '/')
+        : rel;
+  }
+
   /// Paths never worth backing up: caches, VCS internals, OS scratch files.
   bool _isIgnored(String path) {
     final String lower = path.toLowerCase();
@@ -605,11 +745,15 @@ class AgentSchedulerService {
       blockHashes: result.blockHashes,
       status: result.status,
       logicalBytes: result.logicalBytes,
+      files: result.files,
     );
 
     try {
       await _db!.from(snapshotsTable).upsert(<String, Object?>{
         'id': result.snapshotId,
+        // Keyed on (id, user_id) since 0007 - see the block upserts in
+        // BlockSplitterService for why both halves are sent explicitly.
+        'user_id': _db!.auth.currentUser?.id,
         ...snapshot.toMap(),
         'started_at': result.startedAt.toUtc().toIso8601String(),
         'duration_ms': result.duration.inMilliseconds,
@@ -620,7 +764,7 @@ class AgentSchedulerService {
         'platform': Platform.operatingSystem,
         'os_version': Platform.operatingSystemVersion,
         'agent_version': agentVersion,
-      });
+      }, onConflict: 'id,user_id');
       _log.info(_scope, 'Snapshot ${result.snapshotId} recorded');
     } catch (e) {
       _log.error(_scope, 'Failed to record snapshot: $e');

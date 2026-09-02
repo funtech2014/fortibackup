@@ -25,7 +25,10 @@ class DashboardProvider extends ChangeNotifier {
       _db = null;
       debugPrint('DashboardProvider: Supabase unavailable ($e)');
     }
-    if (autoStart) start();
+    if (autoStart) {
+      _watchAuth();
+      start();
+    }
   }
 
   static const String snapshotsTable = 'snapshots';
@@ -42,6 +45,11 @@ class DashboardProvider extends ChangeNotifier {
   StreamSubscription<List<Map<String, dynamic>>>? _snapSub;
   StreamSubscription<List<Map<String, dynamic>>>? _blockSub;
   StreamSubscription<List<Map<String, dynamic>>>? _alertSub;
+  StreamSubscription<AuthState>? _authSub;
+
+  /// Whose data is currently loaded, so an auth event that is not actually a
+  /// change of account (a token refresh, say) does not churn the streams.
+  String? _currentUserId;
 
   List<Snapshot> _snapshots = <Snapshot>[];
   List<BackupBlock> _blocks = <BackupBlock>[];
@@ -126,6 +134,54 @@ class DashboardProvider extends ChangeNotifier {
         _newAlertCtrl.add(row);
       }
     }
+  }
+
+  /// Re-subscribes whenever the signed-in account changes.
+  ///
+  /// This provider is built once at the app root, ABOVE the auth gate, and
+  /// subscribes in its constructor. Without this listener the streams - and
+  /// every row they had already emitted - outlive a sign-out: signing in as a
+  /// different account left the previous account's snapshots and blocks
+  /// sitting in `_snapshots` / `_blocks`, so a brand-new account appeared to
+  /// show someone else's estate. Row-level security was never the problem;
+  /// the client simply never re-queried under the new JWT.
+  void _watchAuth() {
+    try {
+      _currentUserId = _db?.auth.currentUser?.id;
+      _authSub = _db?.auth.onAuthStateChange.listen(_onAuthChanged);
+    } catch (e) {
+      debugPrint('DashboardProvider: auth stream unavailable ($e)');
+    }
+  }
+
+  void _onAuthChanged(AuthState state) {
+    final String? uid = state.session?.user.id;
+    if (uid == _currentUserId) return;
+    _currentUserId = uid;
+
+    // Whoever was signed in before is gone; their rows must not linger for
+    // even one frame under the next account.
+    _snapshots = <Snapshot>[];
+    _blocks = <BackupBlock>[];
+    _seenAlertIds.clear();
+    _alertsPrimed = false;
+
+    if (uid == null) {
+      _snapSub?.cancel();
+      _blockSub?.cancel();
+      _alertSub?.cancel();
+      _snapSub = null;
+      _blockSub = null;
+      _alertSub = null;
+      _isLoading = false;
+      _errorMessage = null;
+      notifyListeners();
+      return;
+    }
+
+    _isLoading = true;
+    notifyListeners();
+    start(); // re-attach under the new account's JWT
   }
 
   /// Detaches and re-attaches the listeners.
@@ -366,9 +422,12 @@ class DashboardProvider extends ChangeNotifier {
   /// with `ref_count <= 0`, so a missing row means the blob leaks forever).
   Future<void> purgeBlock(String blockId) async {
     final int index = _blocks.indexWhere((BackupBlock b) => b.id == blockId);
-    final String? storagePath = index == -1
+    // Same `{user_id}/{hash}.bin` layout the agent uploads to; deleting the
+    // bare `{hash}.bin` would silently match nothing and strand the object.
+    final String? uid = _db?.auth.currentUser?.id;
+    final String? storagePath = (index == -1 || uid == null)
         ? null
-        : '${_blocks[index].fileHash.isEmpty ? blockId : _blocks[index].fileHash}.bin';
+        : '$uid/${_blocks[index].fileHash.isEmpty ? blockId : _blocks[index].fileHash}.bin';
 
     _blocks.removeWhere((BackupBlock b) => b.id == blockId);
     notifyListeners();
@@ -432,6 +491,7 @@ class DashboardProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _authSub?.cancel();
     _snapSub?.cancel();
     _blockSub?.cancel();
     _alertSub?.cancel();

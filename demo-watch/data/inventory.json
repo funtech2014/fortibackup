@@ -1,0 +1,1625 @@
+{
+  "warehouse_snapshot": "2026-09-01",
+  "items": [
+    {
+      "sku": "SKU-692664",
+      "description": "Access point model E60",
+      "warehouse": "Port Harcourt",
+      "on_hand": 191,
+      "reorder_level": 76,
+      "unit_cost_ngn": 469700,
+      "last_counted": "2026-01-19"
+    },
+    {
+      "sku": "SKU-379097",
+      "description": "Network switch model C16",
+      "warehouse": "Lagos",
+      "on_hand": 332,
+      "reorder_level": 53,
+      "unit_cost_ngn": 723400,
+      "last_counted": "2026-04-09"
+    },
+    {
+      "sku": "SKU-603852",
+      "description": "Label printer model E15",
+      "warehouse": "Ibadan",
+      "on_hand": 94,
+      "reorder_level": 6,
+      "unit_cost_ngn": 288500,
+      "last_counted": "2026-07-01"
+    },
+    {
+      "sku": "SKU-326302",
+      "description": "Access point model C45",
+      "warehouse": "Enugu",
+      "on_hand": 149,
+      "reorder_level": 59,
+      "unit_cost_ngn": 759100,
+      "last_counted": "2026-07-18"
+    },
+    {
+      "sku": "SKU-436943",
+      "description": "Network switch model H76",
+      "warehouse": "Abuja",
+      "on_hand": 328,
+      "reorder_level": 41,
+      "unit_cost_ngn": 419400,
+      "last_counted": "2026-05-13"
+    },
+    {
+      "sku": "SKU-663042",
+      "description": "Barcode scanner model G45",
+      "warehouse": "Lagos",
+      "on_hand": 197,
+      "reorder_level": 71,
+      "unit_cost_ngn": 381000,
+      "last_counted": "2026-03-05"
+    },
+    {
+      "sku": "SKU-554286",
+      "description": "Barcode scanner model F54",
+      "warehouse": "Enugu",
+      "on_hand": 417,
+      "reorder_level": 69,
+      "unit_cost_ngn": 592700,
+      "last_counted": "2026-04-25"
+    },
+    {
+      "sku": "SKU-326074",
+      "description": "Laptop dock model C44",
+      "warehouse": "Abuja",
+      "on_hand": 477,
+      "reorder_level": 69,
+      "unit_cost_ngn": 275300,
+      "last_counted": "2026-02-09"
+    },
+    {
+      "sku": "SKU-133023",
+      "description": "Barcode scanner model B13",
+      "warehouse": "Ibadan",
+      "on_hand": 66,
+      "reorder_level": 71,
+      "unit_cost_ngn": 64000,
+      "last_counted": "2026-05-23"
+    },
+    {
+      "sku": "SKU-101115",
+      "description": "UPS unit model F27",
+      "warehouse": "Kaduna",
+      "on_hand": 288,
+      "reorder_level": 40,
+      "unit_cost_ngn": 421000,
+      "last_counted": "2026-03-07"
+    },
+    {
+      "sku": "SKU-879843",
+      "description": "UPS unit model B65",
+      "warehouse": "Abuja",
+      "on_hand": 117,
+      "reorder_level": 58,
+      "unit_cost_ngn": 305600,
+      "last_counted": "2026-02-02"
+    },
+    {
+      "sku": "SKU-227882",
+      "description": "Label printer model A20",
+      "warehouse": "Benin City",
+      "on_hand": 72,
+      "reorder_level": 49,
+      "unit_cost_ngn": 110500,
+      "last_counted": "2026-04-09"
+    },
+    {
+      "sku": "SKU-361297",
+      "description": "Barcode scanner model C70",
+      "warehouse": "Ibadan",
+      "on_hand": 76,
+      "reorder_level": 19,
+      "unit_cost_ngn": 730200,
+      "last_counted": "2026-08-11"
+    },
+    {
+      "sku": "SKU-338596",
+      "description": "Laptop dock model A24",
+      "warehouse": "Kano",
+      "on_hand": 302,
+      "reorder_level": 30,
+      "unit_cost_ngn": 784800,
+      "last_counted": "2026-08-16"
+    },
+    {
+      "sku": "SKU-204234",
+      "description": "Label printer model B37",
+      "warehouse": "Abuja",
+      "on_hand": 320,
+      "reorder_level": 21,
+      "unit_cost_ngn": 566300,
+      "last_counted": "2026-02-06"
+    },
+    {
+      "sku": "SKU-637160",
+      "description": "Label printer model C20",
+      "warehouse": "Port Harcourt",
+      "on_hand": 387,
+      "reorder_level": 66,
+      "unit_cost_ngn": 232900,
+      "last_counted": "2026-02-25"
+    },
+    {
+      "sku": "SKU-142982",
+      "description": "Label printer model F76",
+      "warehouse": "Kano",
+      "on_hand": 465,
+      "reorder_level": 62,
+      "unit_cost_ngn": 242200,
+      "last_counted": "2026-02-26"
+    },
+    {
+      "sku": "SKU-241730",
+      "description": "Laptop dock model D28",
+      "warehouse": "Benin City",
+      "on_hand": 161,
+      "reorder_level": 8,
+      "unit_cost_ngn": 720400,
+      "last_counted": "2026-07-09"
+    },
+    {
+      "sku": "SKU-499202",
+      "description": "Monitor arm model F10",
+      "warehouse": "Benin City",
+      "on_hand": 491,
+      "reorder_level": 32,
+      "unit_cost_ngn": 630300,
+      "last_counted": "2026-03-19"
+    },
+    {
+      "sku": "SKU-693492",
+      "description": "Monitor arm model G44",
+      "warehouse": "Enugu",
+      "on_hand": 167,
+      "reorder_level": 77,
+      "unit_cost_ngn": 884800,
+      "last_counted": "2026-07-13"
+    },
+    {
+      "sku": "SKU-404134",
+      "description": "Access point model A26",
+      "warehouse": "Enugu",
+      "on_hand": 480,
+      "reorder_level": 46,
+      "unit_cost_ngn": 103500,
+      "last_counted": "2026-05-26"
+    },
+    {
+      "sku": "SKU-564977",
+      "description": "Network switch model A62",
+      "warehouse": "Kaduna",
+      "on_hand": 37,
+      "reorder_level": 59,
+      "unit_cost_ngn": 122600,
+      "last_counted": "2026-01-10"
+    },
+    {
+      "sku": "SKU-374123",
+      "description": "Monitor arm model G42",
+      "warehouse": "Kano",
+      "on_hand": 191,
+      "reorder_level": 51,
+      "unit_cost_ngn": 419000,
+      "last_counted": "2026-08-04"
+    },
+    {
+      "sku": "SKU-822498",
+      "description": "Network switch model G59",
+      "warehouse": "Kano",
+      "on_hand": 298,
+      "reorder_level": 49,
+      "unit_cost_ngn": 846100,
+      "last_counted": "2026-08-09"
+    },
+    {
+      "sku": "SKU-798682",
+      "description": "Monitor arm model E76",
+      "warehouse": "Kano",
+      "on_hand": 445,
+      "reorder_level": 9,
+      "unit_cost_ngn": 339800,
+      "last_counted": "2026-08-26"
+    },
+    {
+      "sku": "SKU-237516",
+      "description": "Monitor arm model G26",
+      "warehouse": "Enugu",
+      "on_hand": 14,
+      "reorder_level": 7,
+      "unit_cost_ngn": 115200,
+      "last_counted": "2026-05-06"
+    },
+    {
+      "sku": "SKU-932070",
+      "description": "UPS unit model E50",
+      "warehouse": "Benin City",
+      "on_hand": 337,
+      "reorder_level": 62,
+      "unit_cost_ngn": 153400,
+      "last_counted": "2026-07-08"
+    },
+    {
+      "sku": "SKU-189229",
+      "description": "Network switch model A38",
+      "warehouse": "Benin City",
+      "on_hand": 254,
+      "reorder_level": 36,
+      "unit_cost_ngn": 137400,
+      "last_counted": "2026-02-18"
+    },
+    {
+      "sku": "SKU-595332",
+      "description": "Laptop dock model E48",
+      "warehouse": "Kano",
+      "on_hand": 404,
+      "reorder_level": 11,
+      "unit_cost_ngn": 857600,
+      "last_counted": "2026-01-18"
+    },
+    {
+      "sku": "SKU-997966",
+      "description": "Access point model A20",
+      "warehouse": "Benin City",
+      "on_hand": 58,
+      "reorder_level": 28,
+      "unit_cost_ngn": 145100,
+      "last_counted": "2026-03-17"
+    },
+    {
+      "sku": "SKU-113236",
+      "description": "Access point model C11",
+      "warehouse": "Abuja",
+      "on_hand": 486,
+      "reorder_level": 15,
+      "unit_cost_ngn": 189900,
+      "last_counted": "2026-05-23"
+    },
+    {
+      "sku": "SKU-679340",
+      "description": "Monitor arm model E23",
+      "warehouse": "Benin City",
+      "on_hand": 44,
+      "reorder_level": 39,
+      "unit_cost_ngn": 395300,
+      "last_counted": "2026-07-10"
+    },
+    {
+      "sku": "SKU-254777",
+      "description": "Label printer model C55",
+      "warehouse": "Ibadan",
+      "on_hand": 387,
+      "reorder_level": 8,
+      "unit_cost_ngn": 512700,
+      "last_counted": "2026-02-27"
+    },
+    {
+      "sku": "SKU-301627",
+      "description": "Network switch model B36",
+      "warehouse": "Ibadan",
+      "on_hand": 180,
+      "reorder_level": 27,
+      "unit_cost_ngn": 434300,
+      "last_counted": "2026-08-06"
+    },
+    {
+      "sku": "SKU-145830",
+      "description": "Barcode scanner model B37",
+      "warehouse": "Ibadan",
+      "on_hand": 19,
+      "reorder_level": 58,
+      "unit_cost_ngn": 680000,
+      "last_counted": "2026-03-16"
+    },
+    {
+      "sku": "SKU-379456",
+      "description": "Monitor arm model B74",
+      "warehouse": "Kano",
+      "on_hand": 245,
+      "reorder_level": 66,
+      "unit_cost_ngn": 825900,
+      "last_counted": "2026-03-05"
+    },
+    {
+      "sku": "SKU-146592",
+      "description": "Monitor arm model D49",
+      "warehouse": "Port Harcourt",
+      "on_hand": 160,
+      "reorder_level": 67,
+      "unit_cost_ngn": 515100,
+      "last_counted": "2026-08-09"
+    },
+    {
+      "sku": "SKU-802972",
+      "description": "Barcode scanner model A51",
+      "warehouse": "Enugu",
+      "on_hand": 152,
+      "reorder_level": 39,
+      "unit_cost_ngn": 819400,
+      "last_counted": "2026-06-06"
+    },
+    {
+      "sku": "SKU-933247",
+      "description": "Network switch model E95",
+      "warehouse": "Lagos",
+      "on_hand": 336,
+      "reorder_level": 65,
+      "unit_cost_ngn": 169800,
+      "last_counted": "2026-01-24"
+    },
+    {
+      "sku": "SKU-360138",
+      "description": "Barcode scanner model F54",
+      "warehouse": "Lagos",
+      "on_hand": 283,
+      "reorder_level": 67,
+      "unit_cost_ngn": 673800,
+      "last_counted": "2026-07-15"
+    },
+    {
+      "sku": "SKU-368074",
+      "description": "Access point model E60",
+      "warehouse": "Benin City",
+      "on_hand": 70,
+      "reorder_level": 53,
+      "unit_cost_ngn": 353400,
+      "last_counted": "2026-06-04"
+    },
+    {
+      "sku": "SKU-788062",
+      "description": "Access point model D31",
+      "warehouse": "Enugu",
+      "on_hand": 20,
+      "reorder_level": 16,
+      "unit_cost_ngn": 483600,
+      "last_counted": "2026-01-17"
+    },
+    {
+      "sku": "SKU-986236",
+      "description": "Barcode scanner model D47",
+      "warehouse": "Enugu",
+      "on_hand": 124,
+      "reorder_level": 15,
+      "unit_cost_ngn": 868600,
+      "last_counted": "2026-05-01"
+    },
+    {
+      "sku": "SKU-904900",
+      "description": "Network switch model A81",
+      "warehouse": "Kaduna",
+      "on_hand": 323,
+      "reorder_level": 27,
+      "unit_cost_ngn": 879800,
+      "last_counted": "2026-06-17"
+    },
+    {
+      "sku": "SKU-435691",
+      "description": "UPS unit model C77",
+      "warehouse": "Abuja",
+      "on_hand": 321,
+      "reorder_level": 56,
+      "unit_cost_ngn": 827800,
+      "last_counted": "2026-07-19"
+    },
+    {
+      "sku": "SKU-627308",
+      "description": "Monitor arm model A98",
+      "warehouse": "Lagos",
+      "on_hand": 348,
+      "reorder_level": 36,
+      "unit_cost_ngn": 151700,
+      "last_counted": "2026-01-09"
+    },
+    {
+      "sku": "SKU-683825",
+      "description": "Barcode scanner model G10",
+      "warehouse": "Abuja",
+      "on_hand": 106,
+      "reorder_level": 49,
+      "unit_cost_ngn": 494100,
+      "last_counted": "2026-02-19"
+    },
+    {
+      "sku": "SKU-108449",
+      "description": "Network switch model E10",
+      "warehouse": "Benin City",
+      "on_hand": 304,
+      "reorder_level": 26,
+      "unit_cost_ngn": 273500,
+      "last_counted": "2026-05-08"
+    },
+    {
+      "sku": "SKU-923936",
+      "description": "UPS unit model F73",
+      "warehouse": "Kaduna",
+      "on_hand": 463,
+      "reorder_level": 48,
+      "unit_cost_ngn": 864700,
+      "last_counted": "2026-04-13"
+    },
+    {
+      "sku": "SKU-150453",
+      "description": "Access point model E65",
+      "warehouse": "Kaduna",
+      "on_hand": 246,
+      "reorder_level": 68,
+      "unit_cost_ngn": 463300,
+      "last_counted": "2026-07-16"
+    },
+    {
+      "sku": "SKU-864519",
+      "description": "Access point model A14",
+      "warehouse": "Kaduna",
+      "on_hand": 167,
+      "reorder_level": 66,
+      "unit_cost_ngn": 777500,
+      "last_counted": "2026-07-17"
+    },
+    {
+      "sku": "SKU-936782",
+      "description": "Label printer model B58",
+      "warehouse": "Ibadan",
+      "on_hand": 3,
+      "reorder_level": 53,
+      "unit_cost_ngn": 244900,
+      "last_counted": "2026-02-12"
+    },
+    {
+      "sku": "SKU-226816",
+      "description": "UPS unit model F33",
+      "warehouse": "Ibadan",
+      "on_hand": 212,
+      "reorder_level": 65,
+      "unit_cost_ngn": 344000,
+      "last_counted": "2026-04-07"
+    },
+    {
+      "sku": "SKU-381227",
+      "description": "UPS unit model D88",
+      "warehouse": "Abuja",
+      "on_hand": 424,
+      "reorder_level": 22,
+      "unit_cost_ngn": 244500,
+      "last_counted": "2026-06-09"
+    },
+    {
+      "sku": "SKU-544975",
+      "description": "Monitor arm model C86",
+      "warehouse": "Kaduna",
+      "on_hand": 80,
+      "reorder_level": 8,
+      "unit_cost_ngn": 131700,
+      "last_counted": "2026-02-06"
+    },
+    {
+      "sku": "SKU-844361",
+      "description": "Label printer model D97",
+      "warehouse": "Abuja",
+      "on_hand": 381,
+      "reorder_level": 58,
+      "unit_cost_ngn": 642200,
+      "last_counted": "2026-06-03"
+    },
+    {
+      "sku": "SKU-377813",
+      "description": "Monitor arm model F67",
+      "warehouse": "Ibadan",
+      "on_hand": 483,
+      "reorder_level": 76,
+      "unit_cost_ngn": 644000,
+      "last_counted": "2026-01-04"
+    },
+    {
+      "sku": "SKU-421616",
+      "description": "Access point model B15",
+      "warehouse": "Lagos",
+      "on_hand": 347,
+      "reorder_level": 22,
+      "unit_cost_ngn": 213200,
+      "last_counted": "2026-01-01"
+    },
+    {
+      "sku": "SKU-583706",
+      "description": "Label printer model D36",
+      "warehouse": "Abuja",
+      "on_hand": 191,
+      "reorder_level": 76,
+      "unit_cost_ngn": 306100,
+      "last_counted": "2026-03-25"
+    },
+    {
+      "sku": "SKU-415299",
+      "description": "Barcode scanner model H74",
+      "warehouse": "Ibadan",
+      "on_hand": 371,
+      "reorder_level": 13,
+      "unit_cost_ngn": 884600,
+      "last_counted": "2026-02-23"
+    },
+    {
+      "sku": "SKU-491097",
+      "description": "Monitor arm model C97",
+      "warehouse": "Abuja",
+      "on_hand": 377,
+      "reorder_level": 64,
+      "unit_cost_ngn": 358600,
+      "last_counted": "2026-04-24"
+    },
+    {
+      "sku": "SKU-162860",
+      "description": "Access point model B88",
+      "warehouse": "Kano",
+      "on_hand": 322,
+      "reorder_level": 64,
+      "unit_cost_ngn": 621900,
+      "last_counted": "2026-05-27"
+    },
+    {
+      "sku": "SKU-412615",
+      "description": "Access point model E20",
+      "warehouse": "Lagos",
+      "on_hand": 473,
+      "reorder_level": 44,
+      "unit_cost_ngn": 863500,
+      "last_counted": "2026-03-18"
+    },
+    {
+      "sku": "SKU-633760",
+      "description": "Network switch model E82",
+      "warehouse": "Kano",
+      "on_hand": 299,
+      "reorder_level": 34,
+      "unit_cost_ngn": 214500,
+      "last_counted": "2026-07-08"
+    },
+    {
+      "sku": "SKU-300107",
+      "description": "Monitor arm model E82",
+      "warehouse": "Ibadan",
+      "on_hand": 204,
+      "reorder_level": 72,
+      "unit_cost_ngn": 242000,
+      "last_counted": "2026-04-07"
+    },
+    {
+      "sku": "SKU-544130",
+      "description": "Monitor arm model H23",
+      "warehouse": "Kano",
+      "on_hand": 414,
+      "reorder_level": 48,
+      "unit_cost_ngn": 8600,
+      "last_counted": "2026-05-11"
+    },
+    {
+      "sku": "SKU-932514",
+      "description": "Laptop dock model B81",
+      "warehouse": "Kaduna",
+      "on_hand": 224,
+      "reorder_level": 45,
+      "unit_cost_ngn": 145400,
+      "last_counted": "2026-06-04"
+    },
+    {
+      "sku": "SKU-634198",
+      "description": "Network switch model G29",
+      "warehouse": "Abuja",
+      "on_hand": 128,
+      "reorder_level": 79,
+      "unit_cost_ngn": 829300,
+      "last_counted": "2026-06-04"
+    },
+    {
+      "sku": "SKU-618045",
+      "description": "Network switch model H42",
+      "warehouse": "Lagos",
+      "on_hand": 147,
+      "reorder_level": 7,
+      "unit_cost_ngn": 227700,
+      "last_counted": "2026-02-10"
+    },
+    {
+      "sku": "SKU-429070",
+      "description": "Label printer model B73",
+      "warehouse": "Kano",
+      "on_hand": 26,
+      "reorder_level": 17,
+      "unit_cost_ngn": 567900,
+      "last_counted": "2026-02-23"
+    },
+    {
+      "sku": "SKU-128554",
+      "description": "Access point model B61",
+      "warehouse": "Kano",
+      "on_hand": 175,
+      "reorder_level": 77,
+      "unit_cost_ngn": 698800,
+      "last_counted": "2026-06-09"
+    },
+    {
+      "sku": "SKU-762603",
+      "description": "Laptop dock model D33",
+      "warehouse": "Kaduna",
+      "on_hand": 27,
+      "reorder_level": 8,
+      "unit_cost_ngn": 647800,
+      "last_counted": "2026-05-23"
+    },
+    {
+      "sku": "SKU-421732",
+      "description": "Network switch model D35",
+      "warehouse": "Port Harcourt",
+      "on_hand": 337,
+      "reorder_level": 69,
+      "unit_cost_ngn": 898800,
+      "last_counted": "2026-04-01"
+    },
+    {
+      "sku": "SKU-962240",
+      "description": "UPS unit model F37",
+      "warehouse": "Kaduna",
+      "on_hand": 368,
+      "reorder_level": 32,
+      "unit_cost_ngn": 825400,
+      "last_counted": "2026-02-05"
+    },
+    {
+      "sku": "SKU-631424",
+      "description": "Network switch model A41",
+      "warehouse": "Kaduna",
+      "on_hand": 171,
+      "reorder_level": 74,
+      "unit_cost_ngn": 773600,
+      "last_counted": "2026-03-12"
+    },
+    {
+      "sku": "SKU-312137",
+      "description": "UPS unit model H82",
+      "warehouse": "Abuja",
+      "on_hand": 466,
+      "reorder_level": 56,
+      "unit_cost_ngn": 582500,
+      "last_counted": "2026-05-18"
+    },
+    {
+      "sku": "SKU-378715",
+      "description": "Barcode scanner model A45",
+      "warehouse": "Ibadan",
+      "on_hand": 295,
+      "reorder_level": 74,
+      "unit_cost_ngn": 609100,
+      "last_counted": "2026-08-09"
+    },
+    {
+      "sku": "SKU-943492",
+      "description": "Monitor arm model H57",
+      "warehouse": "Ibadan",
+      "on_hand": 351,
+      "reorder_level": 47,
+      "unit_cost_ngn": 36400,
+      "last_counted": "2026-03-27"
+    },
+    {
+      "sku": "SKU-112830",
+      "description": "Barcode scanner model E32",
+      "warehouse": "Kaduna",
+      "on_hand": 356,
+      "reorder_level": 20,
+      "unit_cost_ngn": 217500,
+      "last_counted": "2026-06-27"
+    },
+    {
+      "sku": "SKU-253783",
+      "description": "Laptop dock model E35",
+      "warehouse": "Benin City",
+      "on_hand": 157,
+      "reorder_level": 46,
+      "unit_cost_ngn": 336500,
+      "last_counted": "2026-08-20"
+    },
+    {
+      "sku": "SKU-981206",
+      "description": "Access point model D14",
+      "warehouse": "Lagos",
+      "on_hand": 399,
+      "reorder_level": 20,
+      "unit_cost_ngn": 412600,
+      "last_counted": "2026-07-06"
+    },
+    {
+      "sku": "SKU-383748",
+      "description": "Laptop dock model C54",
+      "warehouse": "Abuja",
+      "on_hand": 418,
+      "reorder_level": 40,
+      "unit_cost_ngn": 762400,
+      "last_counted": "2026-03-04"
+    },
+    {
+      "sku": "SKU-987704",
+      "description": "Network switch model D15",
+      "warehouse": "Benin City",
+      "on_hand": 476,
+      "reorder_level": 42,
+      "unit_cost_ngn": 298700,
+      "last_counted": "2026-01-24"
+    },
+    {
+      "sku": "SKU-519466",
+      "description": "Label printer model E34",
+      "warehouse": "Ibadan",
+      "on_hand": 192,
+      "reorder_level": 22,
+      "unit_cost_ngn": 775300,
+      "last_counted": "2026-04-14"
+    },
+    {
+      "sku": "SKU-850196",
+      "description": "UPS unit model H31",
+      "warehouse": "Benin City",
+      "on_hand": 310,
+      "reorder_level": 32,
+      "unit_cost_ngn": 71200,
+      "last_counted": "2026-06-18"
+    },
+    {
+      "sku": "SKU-235416",
+      "description": "Laptop dock model B60",
+      "warehouse": "Lagos",
+      "on_hand": 199,
+      "reorder_level": 24,
+      "unit_cost_ngn": 816500,
+      "last_counted": "2026-04-17"
+    },
+    {
+      "sku": "SKU-376609",
+      "description": "Network switch model A25",
+      "warehouse": "Enugu",
+      "on_hand": 361,
+      "reorder_level": 79,
+      "unit_cost_ngn": 355300,
+      "last_counted": "2026-02-18"
+    },
+    {
+      "sku": "SKU-410763",
+      "description": "Laptop dock model B35",
+      "warehouse": "Benin City",
+      "on_hand": 159,
+      "reorder_level": 15,
+      "unit_cost_ngn": 61300,
+      "last_counted": "2026-03-11"
+    },
+    {
+      "sku": "SKU-369388",
+      "description": "Label printer model B97",
+      "warehouse": "Ibadan",
+      "on_hand": 11,
+      "reorder_level": 67,
+      "unit_cost_ngn": 182700,
+      "last_counted": "2026-07-11"
+    },
+    {
+      "sku": "SKU-461989",
+      "description": "Monitor arm model D95",
+      "warehouse": "Kano",
+      "on_hand": 427,
+      "reorder_level": 36,
+      "unit_cost_ngn": 823800,
+      "last_counted": "2026-03-02"
+    },
+    {
+      "sku": "SKU-190478",
+      "description": "Laptop dock model C11",
+      "warehouse": "Enugu",
+      "on_hand": 363,
+      "reorder_level": 36,
+      "unit_cost_ngn": 822300,
+      "last_counted": "2026-06-27"
+    },
+    {
+      "sku": "SKU-763753",
+      "description": "Monitor arm model B76",
+      "warehouse": "Abuja",
+      "on_hand": 139,
+      "reorder_level": 74,
+      "unit_cost_ngn": 332700,
+      "last_counted": "2026-01-14"
+    },
+    {
+      "sku": "SKU-553820",
+      "description": "Monitor arm model H94",
+      "warehouse": "Lagos",
+      "on_hand": 12,
+      "reorder_level": 74,
+      "unit_cost_ngn": 795300,
+      "last_counted": "2026-01-26"
+    },
+    {
+      "sku": "SKU-953954",
+      "description": "Barcode scanner model E78",
+      "warehouse": "Ibadan",
+      "on_hand": 389,
+      "reorder_level": 63,
+      "unit_cost_ngn": 305800,
+      "last_counted": "2026-06-19"
+    },
+    {
+      "sku": "SKU-227268",
+      "description": "Network switch model F50",
+      "warehouse": "Benin City",
+      "on_hand": 367,
+      "reorder_level": 10,
+      "unit_cost_ngn": 734200,
+      "last_counted": "2026-04-01"
+    },
+    {
+      "sku": "SKU-173877",
+      "description": "Barcode scanner model G81",
+      "warehouse": "Port Harcourt",
+      "on_hand": 472,
+      "reorder_level": 27,
+      "unit_cost_ngn": 794600,
+      "last_counted": "2026-06-06"
+    },
+    {
+      "sku": "SKU-318934",
+      "description": "Label printer model E70",
+      "warehouse": "Abuja",
+      "on_hand": 390,
+      "reorder_level": 32,
+      "unit_cost_ngn": 342500,
+      "last_counted": "2026-04-17"
+    },
+    {
+      "sku": "SKU-863196",
+      "description": "Barcode scanner model E96",
+      "warehouse": "Enugu",
+      "on_hand": 438,
+      "reorder_level": 53,
+      "unit_cost_ngn": 776300,
+      "last_counted": "2026-01-17"
+    },
+    {
+      "sku": "SKU-162822",
+      "description": "Label printer model H46",
+      "warehouse": "Lagos",
+      "on_hand": 477,
+      "reorder_level": 30,
+      "unit_cost_ngn": 650700,
+      "last_counted": "2026-01-12"
+    },
+    {
+      "sku": "SKU-709923",
+      "description": "Barcode scanner model E52",
+      "warehouse": "Lagos",
+      "on_hand": 430,
+      "reorder_level": 26,
+      "unit_cost_ngn": 64600,
+      "last_counted": "2026-02-12"
+    },
+    {
+      "sku": "SKU-485592",
+      "description": "Access point model B38",
+      "warehouse": "Kaduna",
+      "on_hand": 81,
+      "reorder_level": 31,
+      "unit_cost_ngn": 613400,
+      "last_counted": "2026-07-19"
+    },
+    {
+      "sku": "SKU-537447",
+      "description": "Access point model A57",
+      "warehouse": "Benin City",
+      "on_hand": 32,
+      "reorder_level": 30,
+      "unit_cost_ngn": 524900,
+      "last_counted": "2026-04-09"
+    },
+    {
+      "sku": "SKU-839002",
+      "description": "Barcode scanner model B14",
+      "warehouse": "Kaduna",
+      "on_hand": 358,
+      "reorder_level": 18,
+      "unit_cost_ngn": 697800,
+      "last_counted": "2026-01-10"
+    },
+    {
+      "sku": "SKU-137125",
+      "description": "Network switch model C29",
+      "warehouse": "Ibadan",
+      "on_hand": 57,
+      "reorder_level": 53,
+      "unit_cost_ngn": 191800,
+      "last_counted": "2026-01-10"
+    },
+    {
+      "sku": "SKU-364478",
+      "description": "Label printer model H76",
+      "warehouse": "Port Harcourt",
+      "on_hand": 401,
+      "reorder_level": 52,
+      "unit_cost_ngn": 400300,
+      "last_counted": "2026-05-11"
+    },
+    {
+      "sku": "SKU-321983",
+      "description": "Barcode scanner model E32",
+      "warehouse": "Benin City",
+      "on_hand": 402,
+      "reorder_level": 79,
+      "unit_cost_ngn": 290800,
+      "last_counted": "2026-02-22"
+    },
+    {
+      "sku": "SKU-303963",
+      "description": "Monitor arm model E13",
+      "warehouse": "Ibadan",
+      "on_hand": 343,
+      "reorder_level": 58,
+      "unit_cost_ngn": 83000,
+      "last_counted": "2026-01-20"
+    },
+    {
+      "sku": "SKU-186485",
+      "description": "Label printer model C79",
+      "warehouse": "Port Harcourt",
+      "on_hand": 194,
+      "reorder_level": 13,
+      "unit_cost_ngn": 170600,
+      "last_counted": "2026-05-01"
+    },
+    {
+      "sku": "SKU-855360",
+      "description": "Monitor arm model A64",
+      "warehouse": "Ibadan",
+      "on_hand": 338,
+      "reorder_level": 63,
+      "unit_cost_ngn": 61200,
+      "last_counted": "2026-05-21"
+    },
+    {
+      "sku": "SKU-883508",
+      "description": "Label printer model H55",
+      "warehouse": "Lagos",
+      "on_hand": 161,
+      "reorder_level": 57,
+      "unit_cost_ngn": 837800,
+      "last_counted": "2026-08-12"
+    },
+    {
+      "sku": "SKU-429149",
+      "description": "Label printer model F24",
+      "warehouse": "Enugu",
+      "on_hand": 488,
+      "reorder_level": 34,
+      "unit_cost_ngn": 641200,
+      "last_counted": "2026-03-11"
+    },
+    {
+      "sku": "SKU-458085",
+      "description": "UPS unit model C53",
+      "warehouse": "Enugu",
+      "on_hand": 466,
+      "reorder_level": 14,
+      "unit_cost_ngn": 329500,
+      "last_counted": "2026-02-25"
+    },
+    {
+      "sku": "SKU-166874",
+      "description": "Laptop dock model G36",
+      "warehouse": "Enugu",
+      "on_hand": 404,
+      "reorder_level": 78,
+      "unit_cost_ngn": 125600,
+      "last_counted": "2026-05-10"
+    },
+    {
+      "sku": "SKU-175471",
+      "description": "Network switch model D34",
+      "warehouse": "Ibadan",
+      "on_hand": 72,
+      "reorder_level": 62,
+      "unit_cost_ngn": 152100,
+      "last_counted": "2026-03-11"
+    },
+    {
+      "sku": "SKU-705107",
+      "description": "UPS unit model D24",
+      "warehouse": "Abuja",
+      "on_hand": 183,
+      "reorder_level": 40,
+      "unit_cost_ngn": 156100,
+      "last_counted": "2026-08-05"
+    },
+    {
+      "sku": "SKU-200692",
+      "description": "Network switch model B82",
+      "warehouse": "Benin City",
+      "on_hand": 331,
+      "reorder_level": 26,
+      "unit_cost_ngn": 144500,
+      "last_counted": "2026-02-26"
+    },
+    {
+      "sku": "SKU-595496",
+      "description": "Label printer model G94",
+      "warehouse": "Port Harcourt",
+      "on_hand": 483,
+      "reorder_level": 9,
+      "unit_cost_ngn": 429700,
+      "last_counted": "2026-06-21"
+    },
+    {
+      "sku": "SKU-740005",
+      "description": "Network switch model A73",
+      "warehouse": "Benin City",
+      "on_hand": 323,
+      "reorder_level": 44,
+      "unit_cost_ngn": 592400,
+      "last_counted": "2026-07-27"
+    },
+    {
+      "sku": "SKU-241942",
+      "description": "UPS unit model C97",
+      "warehouse": "Kaduna",
+      "on_hand": 302,
+      "reorder_level": 76,
+      "unit_cost_ngn": 507800,
+      "last_counted": "2026-05-18"
+    },
+    {
+      "sku": "SKU-686044",
+      "description": "Monitor arm model B82",
+      "warehouse": "Port Harcourt",
+      "on_hand": 314,
+      "reorder_level": 63,
+      "unit_cost_ngn": 324000,
+      "last_counted": "2026-04-19"
+    },
+    {
+      "sku": "SKU-760153",
+      "description": "Label printer model D55",
+      "warehouse": "Port Harcourt",
+      "on_hand": 381,
+      "reorder_level": 73,
+      "unit_cost_ngn": 139800,
+      "last_counted": "2026-06-02"
+    },
+    {
+      "sku": "SKU-473376",
+      "description": "Barcode scanner model C71",
+      "warehouse": "Abuja",
+      "on_hand": 15,
+      "reorder_level": 40,
+      "unit_cost_ngn": 512600,
+      "last_counted": "2026-06-26"
+    },
+    {
+      "sku": "SKU-638745",
+      "description": "UPS unit model A57",
+      "warehouse": "Lagos",
+      "on_hand": 420,
+      "reorder_level": 44,
+      "unit_cost_ngn": 731200,
+      "last_counted": "2026-06-13"
+    },
+    {
+      "sku": "SKU-656769",
+      "description": "Label printer model H23",
+      "warehouse": "Port Harcourt",
+      "on_hand": 412,
+      "reorder_level": 24,
+      "unit_cost_ngn": 677400,
+      "last_counted": "2026-02-24"
+    },
+    {
+      "sku": "SKU-652542",
+      "description": "Access point model E19",
+      "warehouse": "Kaduna",
+      "on_hand": 237,
+      "reorder_level": 45,
+      "unit_cost_ngn": 435100,
+      "last_counted": "2026-07-25"
+    },
+    {
+      "sku": "SKU-175779",
+      "description": "Network switch model B56",
+      "warehouse": "Port Harcourt",
+      "on_hand": 76,
+      "reorder_level": 79,
+      "unit_cost_ngn": 297400,
+      "last_counted": "2026-04-22"
+    },
+    {
+      "sku": "SKU-325607",
+      "description": "Laptop dock model B21",
+      "warehouse": "Lagos",
+      "on_hand": 87,
+      "reorder_level": 75,
+      "unit_cost_ngn": 466100,
+      "last_counted": "2026-04-12"
+    },
+    {
+      "sku": "SKU-623414",
+      "description": "UPS unit model H35",
+      "warehouse": "Kano",
+      "on_hand": 481,
+      "reorder_level": 21,
+      "unit_cost_ngn": 782700,
+      "last_counted": "2026-04-03"
+    },
+    {
+      "sku": "SKU-261762",
+      "description": "UPS unit model H17",
+      "warehouse": "Enugu",
+      "on_hand": 22,
+      "reorder_level": 52,
+      "unit_cost_ngn": 495100,
+      "last_counted": "2026-05-08"
+    },
+    {
+      "sku": "SKU-557001",
+      "description": "Label printer model F50",
+      "warehouse": "Benin City",
+      "on_hand": 269,
+      "reorder_level": 55,
+      "unit_cost_ngn": 820000,
+      "last_counted": "2026-03-11"
+    },
+    {
+      "sku": "SKU-812291",
+      "description": "Barcode scanner model C63",
+      "warehouse": "Lagos",
+      "on_hand": 486,
+      "reorder_level": 37,
+      "unit_cost_ngn": 130700,
+      "last_counted": "2026-04-16"
+    },
+    {
+      "sku": "SKU-697591",
+      "description": "Access point model C77",
+      "warehouse": "Enugu",
+      "on_hand": 378,
+      "reorder_level": 47,
+      "unit_cost_ngn": 308400,
+      "last_counted": "2026-02-04"
+    },
+    {
+      "sku": "SKU-270509",
+      "description": "Network switch model E50",
+      "warehouse": "Lagos",
+      "on_hand": 254,
+      "reorder_level": 41,
+      "unit_cost_ngn": 583100,
+      "last_counted": "2026-07-23"
+    },
+    {
+      "sku": "SKU-548581",
+      "description": "Monitor arm model F80",
+      "warehouse": "Abuja",
+      "on_hand": 322,
+      "reorder_level": 58,
+      "unit_cost_ngn": 513200,
+      "last_counted": "2026-03-25"
+    },
+    {
+      "sku": "SKU-717952",
+      "description": "Laptop dock model B65",
+      "warehouse": "Ibadan",
+      "on_hand": 309,
+      "reorder_level": 69,
+      "unit_cost_ngn": 21200,
+      "last_counted": "2026-07-24"
+    },
+    {
+      "sku": "SKU-161491",
+      "description": "Monitor arm model D51",
+      "warehouse": "Kano",
+      "on_hand": 60,
+      "reorder_level": 33,
+      "unit_cost_ngn": 730100,
+      "last_counted": "2026-04-22"
+    },
+    {
+      "sku": "SKU-604673",
+      "description": "Label printer model D20",
+      "warehouse": "Enugu",
+      "on_hand": 402,
+      "reorder_level": 36,
+      "unit_cost_ngn": 731900,
+      "last_counted": "2026-04-20"
+    },
+    {
+      "sku": "SKU-782457",
+      "description": "Access point model F59",
+      "warehouse": "Kaduna",
+      "on_hand": 470,
+      "reorder_level": 61,
+      "unit_cost_ngn": 713300,
+      "last_counted": "2026-03-11"
+    },
+    {
+      "sku": "SKU-659367",
+      "description": "Network switch model A40",
+      "warehouse": "Abuja",
+      "on_hand": 103,
+      "reorder_level": 42,
+      "unit_cost_ngn": 56700,
+      "last_counted": "2026-01-15"
+    },
+    {
+      "sku": "SKU-166699",
+      "description": "Laptop dock model H96",
+      "warehouse": "Ibadan",
+      "on_hand": 274,
+      "reorder_level": 33,
+      "unit_cost_ngn": 88400,
+      "last_counted": "2026-01-10"
+    },
+    {
+      "sku": "SKU-459649",
+      "description": "UPS unit model E70",
+      "warehouse": "Abuja",
+      "on_hand": 453,
+      "reorder_level": 44,
+      "unit_cost_ngn": 542600,
+      "last_counted": "2026-05-11"
+    },
+    {
+      "sku": "SKU-884805",
+      "description": "UPS unit model G33",
+      "warehouse": "Kano",
+      "on_hand": 123,
+      "reorder_level": 66,
+      "unit_cost_ngn": 497600,
+      "last_counted": "2026-08-01"
+    },
+    {
+      "sku": "SKU-754773",
+      "description": "Network switch model E58",
+      "warehouse": "Benin City",
+      "on_hand": 369,
+      "reorder_level": 45,
+      "unit_cost_ngn": 539600,
+      "last_counted": "2026-04-06"
+    },
+    {
+      "sku": "SKU-267390",
+      "description": "Laptop dock model H45",
+      "warehouse": "Kano",
+      "on_hand": 331,
+      "reorder_level": 42,
+      "unit_cost_ngn": 773300,
+      "last_counted": "2026-05-26"
+    },
+    {
+      "sku": "SKU-293467",
+      "description": "Label printer model H41",
+      "warehouse": "Abuja",
+      "on_hand": 103,
+      "reorder_level": 49,
+      "unit_cost_ngn": 71200,
+      "last_counted": "2026-01-15"
+    },
+    {
+      "sku": "SKU-759921",
+      "description": "Laptop dock model C63",
+      "warehouse": "Port Harcourt",
+      "on_hand": 362,
+      "reorder_level": 57,
+      "unit_cost_ngn": 288900,
+      "last_counted": "2026-08-18"
+    },
+    {
+      "sku": "SKU-935903",
+      "description": "Monitor arm model H78",
+      "warehouse": "Lagos",
+      "on_hand": 482,
+      "reorder_level": 12,
+      "unit_cost_ngn": 145400,
+      "last_counted": "2026-05-01"
+    },
+    {
+      "sku": "SKU-817930",
+      "description": "Monitor arm model D91",
+      "warehouse": "Kano",
+      "on_hand": 300,
+      "reorder_level": 19,
+      "unit_cost_ngn": 511000,
+      "last_counted": "2026-01-25"
+    },
+    {
+      "sku": "SKU-898267",
+      "description": "Monitor arm model B43",
+      "warehouse": "Abuja",
+      "on_hand": 353,
+      "reorder_level": 42,
+      "unit_cost_ngn": 162600,
+      "last_counted": "2026-06-21"
+    },
+    {
+      "sku": "SKU-799853",
+      "description": "Network switch model E46",
+      "warehouse": "Kano",
+      "on_hand": 143,
+      "reorder_level": 51,
+      "unit_cost_ngn": 873000,
+      "last_counted": "2026-02-12"
+    },
+    {
+      "sku": "SKU-725017",
+      "description": "Barcode scanner model A42",
+      "warehouse": "Ibadan",
+      "on_hand": 44,
+      "reorder_level": 32,
+      "unit_cost_ngn": 195300,
+      "last_counted": "2026-03-18"
+    },
+    {
+      "sku": "SKU-804179",
+      "description": "Laptop dock model A51",
+      "warehouse": "Kano",
+      "on_hand": 71,
+      "reorder_level": 64,
+      "unit_cost_ngn": 336200,
+      "last_counted": "2026-06-09"
+    },
+    {
+      "sku": "SKU-938872",
+      "description": "Access point model H18",
+      "warehouse": "Enugu",
+      "on_hand": 24,
+      "reorder_level": 27,
+      "unit_cost_ngn": 451300,
+      "last_counted": "2026-03-03"
+    },
+    {
+      "sku": "SKU-522938",
+      "description": "Access point model E97",
+      "warehouse": "Ibadan",
+      "on_hand": 130,
+      "reorder_level": 46,
+      "unit_cost_ngn": 222100,
+      "last_counted": "2026-05-11"
+    },
+    {
+      "sku": "SKU-939823",
+      "description": "Barcode scanner model B31",
+      "warehouse": "Port Harcourt",
+      "on_hand": 99,
+      "reorder_level": 34,
+      "unit_cost_ngn": 31400,
+      "last_counted": "2026-06-11"
+    },
+    {
+      "sku": "SKU-411732",
+      "description": "Network switch model E30",
+      "warehouse": "Abuja",
+      "on_hand": 76,
+      "reorder_level": 9,
+      "unit_cost_ngn": 145800,
+      "last_counted": "2026-08-21"
+    },
+    {
+      "sku": "SKU-645922",
+      "description": "Laptop dock model D56",
+      "warehouse": "Benin City",
+      "on_hand": 29,
+      "reorder_level": 55,
+      "unit_cost_ngn": 249300,
+      "last_counted": "2026-03-12"
+    },
+    {
+      "sku": "SKU-258600",
+      "description": "Label printer model H36",
+      "warehouse": "Lagos",
+      "on_hand": 286,
+      "reorder_level": 33,
+      "unit_cost_ngn": 782600,
+      "last_counted": "2026-01-20"
+    },
+    {
+      "sku": "SKU-245391",
+      "description": "Monitor arm model B39",
+      "warehouse": "Lagos",
+      "on_hand": 186,
+      "reorder_level": 33,
+      "unit_cost_ngn": 468900,
+      "last_counted": "2026-03-05"
+    },
+    {
+      "sku": "SKU-830478",
+      "description": "Laptop dock model E43",
+      "warehouse": "Enugu",
+      "on_hand": 23,
+      "reorder_level": 56,
+      "unit_cost_ngn": 362900,
+      "last_counted": "2026-01-26"
+    },
+    {
+      "sku": "SKU-588341",
+      "description": "Network switch model A91",
+      "warehouse": "Kano",
+      "on_hand": 154,
+      "reorder_level": 57,
+      "unit_cost_ngn": 391900,
+      "last_counted": "2026-01-02"
+    },
+    {
+      "sku": "SKU-740421",
+      "description": "Laptop dock model E44",
+      "warehouse": "Lagos",
+      "on_hand": 17,
+      "reorder_level": 33,
+      "unit_cost_ngn": 324500,
+      "last_counted": "2026-04-10"
+    },
+    {
+      "sku": "SKU-346854",
+      "description": "UPS unit model H50",
+      "warehouse": "Kano",
+      "on_hand": 174,
+      "reorder_level": 64,
+      "unit_cost_ngn": 586900,
+      "last_counted": "2026-07-02"
+    },
+    {
+      "sku": "SKU-344883",
+      "description": "Network switch model A69",
+      "warehouse": "Benin City",
+      "on_hand": 293,
+      "reorder_level": 26,
+      "unit_cost_ngn": 474900,
+      "last_counted": "2026-08-24"
+    },
+    {
+      "sku": "SKU-640194",
+      "description": "Barcode scanner model F85",
+      "warehouse": "Port Harcourt",
+      "on_hand": 149,
+      "reorder_level": 75,
+      "unit_cost_ngn": 567200,
+      "last_counted": "2026-05-04"
+    },
+    {
+      "sku": "SKU-628311",
+      "description": "UPS unit model F84",
+      "warehouse": "Enugu",
+      "on_hand": 478,
+      "reorder_level": 75,
+      "unit_cost_ngn": 528000,
+      "last_counted": "2026-03-23"
+    },
+    {
+      "sku": "SKU-215504",
+      "description": "Access point model D57",
+      "warehouse": "Port Harcourt",
+      "on_hand": 152,
+      "reorder_level": 79,
+      "unit_cost_ngn": 798100,
+      "last_counted": "2026-05-01"
+    },
+    {
+      "sku": "SKU-601051",
+      "description": "Access point model G29",
+      "warehouse": "Kano",
+      "on_hand": 384,
+      "reorder_level": 48,
+      "unit_cost_ngn": 255400,
+      "last_counted": "2026-04-08"
+    },
+    {
+      "sku": "SKU-965240",
+      "description": "Label printer model E52",
+      "warehouse": "Kaduna",
+      "on_hand": 201,
+      "reorder_level": 6,
+      "unit_cost_ngn": 377200,
+      "last_counted": "2026-01-20"
+    },
+    {
+      "sku": "SKU-441388",
+      "description": "Label printer model G33",
+      "warehouse": "Lagos",
+      "on_hand": 407,
+      "reorder_level": 54,
+      "unit_cost_ngn": 130200,
+      "last_counted": "2026-06-17"
+    },
+    {
+      "sku": "SKU-800749",
+      "description": "Access point model E70",
+      "warehouse": "Benin City",
+      "on_hand": 138,
+      "reorder_level": 33,
+      "unit_cost_ngn": 631600,
+      "last_counted": "2026-01-12"
+    },
+    {
+      "sku": "SKU-219638",
+      "description": "Network switch model C43",
+      "warehouse": "Enugu",
+      "on_hand": 196,
+      "reorder_level": 61,
+      "unit_cost_ngn": 705700,
+      "last_counted": "2026-08-10"
+    },
+    {
+      "sku": "SKU-703619",
+      "description": "Access point model F13",
+      "warehouse": "Kano",
+      "on_hand": 474,
+      "reorder_level": 9,
+      "unit_cost_ngn": 618800,
+      "last_counted": "2026-07-26"
+    },
+    {
+      "sku": "SKU-417711",
+      "description": "UPS unit model A42",
+      "warehouse": "Enugu",
+      "on_hand": 281,
+      "reorder_level": 55,
+      "unit_cost_ngn": 189300,
+      "last_counted": "2026-06-16"
+    },
+    {
+      "sku": "SKU-775092",
+      "description": "Barcode scanner model H17",
+      "warehouse": "Lagos",
+      "on_hand": 174,
+      "reorder_level": 64,
+      "unit_cost_ngn": 856600,
+      "last_counted": "2026-01-09"
+    },
+    {
+      "sku": "SKU-197379",
+      "description": "Barcode scanner model G45",
+      "warehouse": "Kaduna",
+      "on_hand": 171,
+      "reorder_level": 6,
+      "unit_cost_ngn": 693900,
+      "last_counted": "2026-07-24"
+    },
+    {
+      "sku": "SKU-490255",
+      "description": "Laptop dock model A30",
+      "warehouse": "Abuja",
+      "on_hand": 262,
+      "reorder_level": 49,
+      "unit_cost_ngn": 107400,
+      "last_counted": "2026-01-13"
+    },
+    {
+      "sku": "SKU-118098",
+      "description": "Monitor arm model D53",
+      "warehouse": "Kaduna",
+      "on_hand": 328,
+      "reorder_level": 15,
+      "unit_cost_ngn": 164100,
+      "last_counted": "2026-06-26"
+    },
+    {
+      "sku": "SKU-384406",
+      "description": "UPS unit model C94",
+      "warehouse": "Enugu",
+      "on_hand": 471,
+      "reorder_level": 34,
+      "unit_cost_ngn": 778800,
+      "last_counted": "2026-01-04"
+    },
+    {
+      "sku": "SKU-277182",
+      "description": "Monitor arm model E64",
+      "warehouse": "Abuja",
+      "on_hand": 237,
+      "reorder_level": 49,
+      "unit_cost_ngn": 344500,
+      "last_counted": "2026-02-26"
+    }
+  ]
+}
