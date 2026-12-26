@@ -24,7 +24,9 @@ class PushService {
     try {
       final _ServiceWorkerRegistration? reg = await _getRegistration();
       if (reg == null) return false;
-      final _PushSubscription? sub = await reg.pushManager.getSubscription().toDart;
+      final _PushSubscription? sub = await reg.pushManager
+          .getSubscription()
+          .toDart;
       return sub != null;
     } catch (_) {
       return false;
@@ -92,7 +94,9 @@ class PushService {
       final _ServiceWorkerRegistration? reg = await _getRegistration();
       if (reg == null) return;
 
-      final _PushSubscription? sub = await reg.pushManager.getSubscription().toDart;
+      final _PushSubscription? sub = await reg.pushManager
+          .getSubscription()
+          .toDart;
       if (sub == null) return;
 
       final String endpoint = sub.toJSON().endpoint;
@@ -142,9 +146,7 @@ extension type _ServiceWorkerContainer._(JSObject _) implements JSObject {
     JSObject options,
   );
 
-  external JSPromise<_ServiceWorkerRegistration?> getRegistration(
-    String scope,
-  );
+  external JSPromise<_ServiceWorkerRegistration?> getRegistration(String scope);
 }
 
 extension type _ServiceWorkerRegistration._(JSObject _) implements JSObject {

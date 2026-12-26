@@ -144,7 +144,9 @@ class _ThreatCard extends StatelessWidget {
 
     await dash.releaseFromQuarantine(block.id);
     messenger.showSnackBar(
-      SnackBar(content: Text('${_fileName(block.sourcePath)} will be uploaded.')),
+      SnackBar(
+        content: Text('${_fileName(block.sourcePath)} will be uploaded.'),
+      ),
     );
   }
 
@@ -277,11 +279,7 @@ class _ThreatCard extends StatelessWidget {
               ),
               _Fact(label: 'Size', value: block.readableSize),
               _Fact(label: 'Detected', value: formatRelative(block.createdAt)),
-              _Fact(
-                label: 'Fingerprint',
-                value: block.shortHash,
-                mono: true,
-              ),
+              _Fact(label: 'Fingerprint', value: block.shortHash, mono: true),
             ],
           ),
           const SizedBox(height: 20),
@@ -366,9 +364,7 @@ class _RandomnessMeter extends StatelessWidget {
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: FortiColors.forEntropy(score),
-                fontFeatures: const <FontFeature>[
-                  FontFeature.tabularFigures(),
-                ],
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
               ),
             ),
           ],

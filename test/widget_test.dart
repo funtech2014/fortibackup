@@ -92,7 +92,10 @@ void main() {
         _blockC.entropyScore,
         greaterThanOrEqualTo(BackupBlock.entropyThreshold),
       );
-      expect(provider.totalBackedUpBytes, _blockA.sizeBytes + _blockB.sizeBytes);
+      expect(
+        provider.totalBackedUpBytes,
+        _blockA.sizeBytes + _blockB.sizeBytes,
+      );
     });
 
     test('dedup savings stay within 0-100%', () {
@@ -114,7 +117,10 @@ void main() {
 
     test('effectiveStatus clears once every block it flagged is resolved', () {
       // snap_2 is stored as flagged (cccc is still quarantined).
-      expect(provider.effectiveStatus(_fixtureSnapshots[1]), SnapshotStatus.flagged);
+      expect(
+        provider.effectiveStatus(_fixtureSnapshots[1]),
+        SnapshotStatus.flagged,
+      );
 
       // Resolve the block outside the snapshot's control (Allow or Delete
       // both clear is_quarantined / remove the row) and re-seed - the
@@ -126,54 +132,50 @@ void main() {
         _blockB,
         resolvedC,
       ]);
-      expect(provider.effectiveStatus(_fixtureSnapshots[1]), SnapshotStatus.success);
+      expect(
+        provider.effectiveStatus(_fixtureSnapshots[1]),
+        SnapshotStatus.success,
+      );
     });
 
-    test(
-      'effectiveStatus only flags the newest snapshot sharing an '
-      'unresolved hash',
-      () {
-        // Same still-quarantined file (cccc) re-detected across three
-        // separate runs, newest first - mirrors a file that never gets
-        // removed from the watch folder and so gets re-flagged on every
-        // scheduled cycle. Only snap_new (the most recent) should badge.
-        final Snapshot snapNew = Snapshot(
-          id: 'snap_new',
-          deviceName: 'DEV-B',
-          timestamp: DateTime.now(),
-          totalFiles: 2,
-          status: SnapshotStatus.flagged,
-          blockHashes: <String>['bbbb', 'cccc'],
-        );
-        final Snapshot snapMid = Snapshot(
-          id: 'snap_mid',
-          deviceName: 'DEV-B',
-          timestamp: DateTime.now().subtract(const Duration(hours: 1)),
-          totalFiles: 2,
-          status: SnapshotStatus.flagged,
-          blockHashes: <String>['bbbb', 'cccc'],
-        );
-        final Snapshot snapOld = Snapshot(
-          id: 'snap_old',
-          deviceName: 'DEV-B',
-          timestamp: DateTime.now().subtract(const Duration(hours: 2)),
-          totalFiles: 2,
-          status: SnapshotStatus.flagged,
-          blockHashes: <String>['bbbb', 'cccc'],
-        );
+    test('effectiveStatus only flags the newest snapshot sharing an '
+        'unresolved hash', () {
+      // Same still-quarantined file (cccc) re-detected across three
+      // separate runs, newest first - mirrors a file that never gets
+      // removed from the watch folder and so gets re-flagged on every
+      // scheduled cycle. Only snap_new (the most recent) should badge.
+      final Snapshot snapNew = Snapshot(
+        id: 'snap_new',
+        deviceName: 'DEV-B',
+        timestamp: DateTime.now(),
+        totalFiles: 2,
+        status: SnapshotStatus.flagged,
+        blockHashes: <String>['bbbb', 'cccc'],
+      );
+      final Snapshot snapMid = Snapshot(
+        id: 'snap_mid',
+        deviceName: 'DEV-B',
+        timestamp: DateTime.now().subtract(const Duration(hours: 1)),
+        totalFiles: 2,
+        status: SnapshotStatus.flagged,
+        blockHashes: <String>['bbbb', 'cccc'],
+      );
+      final Snapshot snapOld = Snapshot(
+        id: 'snap_old',
+        deviceName: 'DEV-B',
+        timestamp: DateTime.now().subtract(const Duration(hours: 2)),
+        totalFiles: 2,
+        status: SnapshotStatus.flagged,
+        blockHashes: <String>['bbbb', 'cccc'],
+      );
 
-        // Provider streams newest-first, same as the real Supabase query.
-        provider.debugSeed(<Snapshot>[
-          snapNew,
-          snapMid,
-          snapOld,
-        ], _fixtureBlocks);
+      // Provider streams newest-first, same as the real Supabase query.
+      provider.debugSeed(<Snapshot>[snapNew, snapMid, snapOld], _fixtureBlocks);
 
-        expect(provider.effectiveStatus(snapNew), SnapshotStatus.flagged);
-        expect(provider.effectiveStatus(snapMid), SnapshotStatus.success);
-        expect(provider.effectiveStatus(snapOld), SnapshotStatus.success);
-      },
-    );
+      expect(provider.effectiveStatus(snapNew), SnapshotStatus.flagged);
+      expect(provider.effectiveStatus(snapMid), SnapshotStatus.success);
+      expect(provider.effectiveStatus(snapOld), SnapshotStatus.success);
+    });
 
     test('devices are unique and sorted', () {
       final List<String> devices = provider.devices;

@@ -633,10 +633,10 @@ class _PushToggleButtonState extends State<_PushToggleButton> {
           'Edge.',
         ),
       ),
-      PushSubscribeOutcome.failed || PushSubscribeOutcome.subscribed =>
-        const SnackBar(
-          content: Text('Could not turn on alerts. Please try again.'),
-        ),
+      PushSubscribeOutcome.failed ||
+      PushSubscribeOutcome.subscribed => const SnackBar(
+        content: Text('Could not turn on alerts. Please try again.'),
+      ),
     };
   }
 

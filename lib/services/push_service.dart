@@ -6,5 +6,6 @@
 /// `views/desktop_agent/agent_tray_view.dart`.
 library;
 
-export 'push_service_stub.dart' if (dart.library.js_interop) 'push_service_web.dart';
+export 'push_service_stub.dart'
+    if (dart.library.js_interop) 'push_service_web.dart';
 export 'push_subscribe_outcome.dart';

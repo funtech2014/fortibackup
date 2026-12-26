@@ -105,10 +105,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _auth!.signInWithPassword(
-        email: email.trim(),
-        password: password,
-      );
+      await _auth!.signInWithPassword(email: email.trim(), password: password);
       return true;
     } on AuthException catch (e) {
       _fail(_readableAuthError(e));
@@ -187,12 +184,12 @@ class AuthProvider extends ChangeNotifier {
       'invalid_credentials' => 'Incorrect email or password.',
       'user_already_exists' => 'An account already exists for that email.',
       'weak_password' => 'Password must be at least 6 characters.',
-      'over_email_send_rate_limit' ||
-      'over_request_rate_limit' => 'Too many attempts. Try again in a few minutes.',
-      'signup_disabled' => 'Email/password sign-up is disabled for this project.',
-      _ => e.message.isNotEmpty
-          ? e.message
-          : 'Authentication failed (${e.code}).',
+      'over_email_send_rate_limit' || 'over_request_rate_limit' =>
+        'Too many attempts. Try again in a few minutes.',
+      'signup_disabled' =>
+        'Email/password sign-up is disabled for this project.',
+      _ =>
+        e.message.isNotEmpty ? e.message : 'Authentication failed (${e.code}).',
     };
   }
 

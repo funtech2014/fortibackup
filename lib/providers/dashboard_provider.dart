@@ -125,7 +125,9 @@ class DashboardProvider extends ChangeNotifier {
   void _onAlertRows(List<Map<String, dynamic>> rows) {
     if (!_alertsPrimed) {
       _alertsPrimed = true;
-      _seenAlertIds.addAll(rows.map((Map<String, dynamic> r) => r['id'] as String));
+      _seenAlertIds.addAll(
+        rows.map((Map<String, dynamic> r) => r['id'] as String),
+      );
       return;
     }
     for (final Map<String, dynamic> row in rows) {

@@ -539,12 +539,16 @@ class AgentSchedulerService {
         };
         added = after.keys.where((String k) => !before.containsKey(k)).toList()
           ..sort();
-        removed = before.keys.where((String k) => !after.containsKey(k)).toList()
-          ..sort();
-        modified = after.keys
-            .where((String k) => before.containsKey(k) && before[k] != after[k])
-            .toList()
-          ..sort();
+        removed =
+            before.keys.where((String k) => !after.containsKey(k)).toList()
+              ..sort();
+        modified =
+            after.keys
+                .where(
+                  (String k) => before.containsKey(k) && before[k] != after[k],
+                )
+                .toList()
+              ..sort();
         if (added.isNotEmpty || removed.isNotEmpty || modified.isNotEmpty) {
           _log.info(
             _scope,
@@ -685,9 +689,7 @@ class AgentSchedulerService {
     while (rel.startsWith('/')) {
       rel = rel.substring(1);
     }
-    return rel.isEmpty
-        ? full.replaceAll(RegExp(r'[\\/]+'), '/')
-        : rel;
+    return rel.isEmpty ? full.replaceAll(RegExp(r'[\\/]+'), '/') : rel;
   }
 
   /// Paths never worth backing up: caches, VCS internals, OS scratch files.

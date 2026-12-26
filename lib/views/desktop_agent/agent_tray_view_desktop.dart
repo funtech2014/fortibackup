@@ -131,25 +131,29 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
       context: context,
       builder: (BuildContext context) => SimpleDialog(
         title: const Text('Backup frequency'),
-        children: _intervalChoices.map((Duration d) {
-          final bool selected = d == _controller.interval;
-          return SimpleDialogOption(
-            onPressed: () => Navigator.of(context).pop(d),
-            child: Row(
-              children: <Widget>[
-                Icon(
-                  selected
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                  size: 17,
-                  color: selected ? FortiColors.accent : FortiColors.textMuted,
+        children: _intervalChoices
+            .map((Duration d) {
+              final bool selected = d == _controller.interval;
+              return SimpleDialogOption(
+                onPressed: () => Navigator.of(context).pop(d),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      selected
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
+                      size: 17,
+                      color: selected
+                          ? FortiColors.accent
+                          : FortiColors.textMuted,
+                    ),
+                    const SizedBox(width: 12),
+                    Text('Every ${_formatInterval(d)}'),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Text('Every ${_formatInterval(d)}'),
-              ],
-            ),
-          );
-        }).toList(growable: false),
+              );
+            })
+            .toList(growable: false),
       ),
     );
 
@@ -207,9 +211,7 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: FortiColors.danger,
-            ),
+            style: FilledButton.styleFrom(backgroundColor: FortiColors.danger),
             onPressed: () => Navigator.of(context).pop(true),
             child: const Text('Delete permanently'),
           ),
@@ -324,8 +326,7 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
             ),
             actions: <Widget>[
               TextButton(
-                onPressed:
-                    busy ? null : () => Navigator.of(context).pop(false),
+                onPressed: busy ? null : () => Navigator.of(context).pop(false),
                 child: const Text('Cancel'),
               ),
               FilledButton(
@@ -381,7 +382,9 @@ class _AgentTrayViewState extends State<AgentTrayView> with WindowListener {
                   _StatusHero(controller: controller),
                   const SizedBox(height: 16),
                   _WatchFolderTile(
-                    path: controller.targetDirectory ?? 'Resolving default folder…',
+                    path:
+                        controller.targetDirectory ??
+                        'Resolving default folder…',
                     onChange: running ? null : _pickWatchFolder,
                   ),
                   const SizedBox(height: 12),
@@ -671,8 +674,10 @@ class _AlertBanner extends StatelessWidget {
                   Tooltip(
                     message: 'Leave the file alone and stop warning me',
                     child: IconButton(
-                      icon: const Icon(Icons.notifications_off_outlined,
-                          size: 17),
+                      icon: const Icon(
+                        Icons.notifications_off_outlined,
+                        size: 17,
+                      ),
                       color: FortiColors.textMuted,
                       onPressed: () => controller.dismissQuarantined(path),
                     ),
@@ -1204,7 +1209,10 @@ class _ActivityDisclosure extends StatelessWidget {
                 const SizedBox(width: 4),
                 const Text(
                   'Activity log',
-                  style: TextStyle(fontSize: 11.5, color: FortiColors.textMuted),
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: FortiColors.textMuted,
+                  ),
                 ),
               ],
             ),

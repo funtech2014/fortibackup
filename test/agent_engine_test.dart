@@ -371,44 +371,52 @@ void main() {
     /// `hasFileManifest` was always false. Restores quietly fell back to
     /// grouping blocks by source path. Nothing failed loudly, which is exactly
     /// why it survived - so this asserts on the manifest directly.
-    test('a run records one manifest entry per file, with relative paths',
-        () async {
-      final Directory nested = Directory('${root.path}${Platform.pathSeparator}reports')
-        ..createSync(recursive: true);
-      File('${root.path}${Platform.pathSeparator}notes.txt')
-          .writeAsBytesSync(_prose(9000));
-      File('${nested.path}${Platform.pathSeparator}q3.txt')
-          .writeAsBytesSync(_prose(5000));
+    test(
+      'a run records one manifest entry per file, with relative paths',
+      () async {
+        final Directory nested = Directory(
+          '${root.path}${Platform.pathSeparator}reports',
+        )..createSync(recursive: true);
+        File(
+          '${root.path}${Platform.pathSeparator}notes.txt',
+        ).writeAsBytesSync(_prose(9000));
+        File(
+          '${nested.path}${Platform.pathSeparator}q3.txt',
+        ).writeAsBytesSync(_prose(5000));
 
-      final AgentSchedulerService scheduler = AgentSchedulerService(
-        deviceName: 'TEST-PC',
-      );
-      addTearDown(scheduler.dispose);
-      scheduler.secretKey = 'a-perfectly-fine-passphrase';
-      await scheduler.setTargetDirectory(root.path);
+        final AgentSchedulerService scheduler = AgentSchedulerService(
+          deviceName: 'TEST-PC',
+        );
+        addTearDown(scheduler.dispose);
+        scheduler.secretKey = 'a-perfectly-fine-passphrase';
+        await scheduler.setTargetDirectory(root.path);
 
-      final BackupRunResult? result = await scheduler.startBackupNow();
+        final BackupRunResult? result = await scheduler.startBackupNow();
 
-      expect(result, isNotNull);
-      expect(result!.files, hasLength(2));
+        expect(result, isNotNull);
+        expect(result!.files, hasLength(2));
 
-      final List<String> paths =
-          result.files.map((SnapshotFile f) => f.relativePath).toList()..sort();
-      expect(paths, <String>['notes.txt', 'reports/q3.txt']);
+        final List<String> paths =
+            result.files.map((SnapshotFile f) => f.relativePath).toList()
+              ..sort();
+        expect(paths, <String>['notes.txt', 'reports/q3.txt']);
 
-      // Every block in the flat list must be accounted for by exactly one
-      // file, otherwise re-assembly would drop or duplicate content.
-      final int fromManifest = result.files
-          .fold(0, (int sum, SnapshotFile f) => sum + f.blockHashes.length);
-      expect(fromManifest, result.blockHashes.length);
+        // Every block in the flat list must be accounted for by exactly one
+        // file, otherwise re-assembly would drop or duplicate content.
+        final int fromManifest = result.files.fold(
+          0,
+          (int sum, SnapshotFile f) => sum + f.blockHashes.length,
+        );
+        expect(fromManifest, result.blockHashes.length);
 
-      for (final SnapshotFile f in result.files) {
-        expect(f.blockHashes, isNotEmpty);
-        expect(f.sizeBytes, greaterThan(0));
-        expect(f.relativePath, isNot(contains(r'\')));
-        expect(f.relativePath, isNot(startsWith('/')));
-      }
-    });
+        for (final SnapshotFile f in result.files) {
+          expect(f.blockHashes, isNotEmpty);
+          expect(f.sizeBytes, greaterThan(0));
+          expect(f.relativePath, isNot(contains(r'\')));
+          expect(f.relativePath, isNot(startsWith('/')));
+        }
+      },
+    );
 
     test('a suspicious file is isolated without costing the others their '
         'backup', () async {
@@ -443,8 +451,9 @@ void main() {
       // The quarantined file is deliberately absent from the manifest: it was
       // never uploaded, so a restore must not try to re-assemble it.
       expect(
-        result.files.any((SnapshotFile f) =>
-            f.relativePath.contains('a_ransom')),
+        result.files.any(
+          (SnapshotFile f) => f.relativePath.contains('a_ransom'),
+        ),
         isFalse,
       );
     });

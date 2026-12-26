@@ -44,11 +44,7 @@ extension type _Pbkdf2Params._(JSObject _) implements JSObject {
 }
 
 extension type _AesGcmParams._(JSObject _) implements JSObject {
-  external factory _AesGcmParams({
-    String name,
-    JSUint8Array iv,
-    int tagLength,
-  });
+  external factory _AesGcmParams({String name, JSUint8Array iv, int tagLength});
 }
 
 /// PBKDF2-HMAC-SHA256. Produces the same bytes as the PointyCastle path -

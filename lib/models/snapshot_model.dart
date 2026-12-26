@@ -228,4 +228,3 @@ DateTime _readTimestamp(Object? value) {
   if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
   return DateTime.now();
 }
-

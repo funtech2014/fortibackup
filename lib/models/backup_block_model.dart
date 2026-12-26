@@ -152,4 +152,3 @@ String formatBytes(num bytes, {int decimals = 1}) {
   }
   return '${value.toStringAsFixed(unit == 0 ? 0 : decimals)} ${units[unit]}';
 }
-

@@ -61,10 +61,8 @@ class _RestoreTabState extends State<RestoreTab> {
 
     final String? secretKey = await showDialog<String>(
       context: context,
-      builder: (BuildContext context) => _RestoreConfirmDialog(
-        snapshot: snapshot,
-        fileCount: fileCount,
-      ),
+      builder: (BuildContext context) =>
+          _RestoreConfirmDialog(snapshot: snapshot, fileCount: fileCount),
     );
 
     // Null means cancelled; the dialog will not return an empty passphrase.
@@ -599,8 +597,7 @@ class _SnapshotPicker extends StatelessWidget {
                               const SizedBox(width: 13),
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
                                       formatRelative(s.timestamp),

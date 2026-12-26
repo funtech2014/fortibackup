@@ -376,7 +376,8 @@ class LabelWithHint extends StatelessWidget {
       children: <Widget>[
         Text(
           label,
-          style: labelStyle ??
+          style:
+              labelStyle ??
               const TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w600,
@@ -424,9 +425,7 @@ class GlassCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         color: FortiColors.surface,
         border: Border.all(
-          color: t == null
-              ? FortiColors.border
-              : t.withValues(alpha: 0.35),
+          color: t == null ? FortiColors.border : t.withValues(alpha: 0.35),
         ),
         boxShadow: <BoxShadow>[
           BoxShadow(
@@ -662,10 +661,7 @@ class MeterBar extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: <Color>[
-                        color.withValues(alpha: 0.65),
-                        color,
-                      ],
+                      colors: <Color>[color.withValues(alpha: 0.65), color],
                     ),
                     borderRadius: BorderRadius.circular(height),
                     boxShadow: <BoxShadow>[

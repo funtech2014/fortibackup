@@ -132,7 +132,11 @@ class _TopToastState extends State<_TopToast>
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          IconBadge(icon: widget.icon, color: widget.color, size: 36),
+                          IconBadge(
+                            icon: widget.icon,
+                            color: widget.color,
+                            size: 36,
+                          ),
                           const SizedBox(width: 13),
                           Expanded(
                             child: Column(

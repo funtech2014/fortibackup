@@ -151,80 +151,82 @@ class _RestoreProgressDialogState extends State<RestoreProgressDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-            // ---- Header --------------------------------------------------
-            Row(
-              children: <Widget>[
-                IconBadge(
-                  icon: failed
-                      ? Icons.error_outline
-                      : done
-                      ? Icons.verified_outlined
-                      : Icons.restore,
-                  color: accent,
-                  size: 40,
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        failed
-                            ? 'Restore failed'
-                            : done
-                            ? 'Files restored'
-                            : 'Restoring your files',
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.3,
-                          color: FortiColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${widget.snapshot.deviceName} · '
-                        '${formatTimestamp(widget.snapshot.timestamp)}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: FortiColors.textMuted,
-                        ),
-                      ),
-                    ],
+              // ---- Header --------------------------------------------------
+              Row(
+                children: <Widget>[
+                  IconBadge(
+                    icon: failed
+                        ? Icons.error_outline
+                        : done
+                        ? Icons.verified_outlined
+                        : Icons.restore,
+                    color: accent,
+                    size: 40,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 28),
-
-            // ---- The ring ------------------------------------------------
-            if (!failed)
-              Center(
-                child: ProgressRing(
-                  // Indeterminate until the piece count is known, otherwise
-                  // the ring would sit at 0% during the manifest fetch.
-                  value: done
-                      ? 1.0
-                      : (_progress.blocksTotal == 0 ? null : _progress.fraction),
-                  color: accent,
-                  center: _RingCenter(
-                    progress: _progress,
-                    done: done,
-                    accent: accent,
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          failed
+                              ? 'Restore failed'
+                              : done
+                              ? 'Files restored'
+                              : 'Restoring your files',
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.3,
+                            color: FortiColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${widget.snapshot.deviceName} · '
+                          '${formatTimestamp(widget.snapshot.timestamp)}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: FortiColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              )
-            else
-              _FailurePanel(message: _error!, keyFailure: _keyFailure),
+                ],
+              ),
+              const SizedBox(height: 28),
 
-            const SizedBox(height: 26),
-            _StageList(progress: _progress, done: done, failed: failed),
-            const SizedBox(height: 22),
-            _MetricsStrip(
-              elapsed: _elapsed,
-              result: _result,
-              progress: _progress,
-            ),
+              // ---- The ring ------------------------------------------------
+              if (!failed)
+                Center(
+                  child: ProgressRing(
+                    // Indeterminate until the piece count is known, otherwise
+                    // the ring would sit at 0% during the manifest fetch.
+                    value: done
+                        ? 1.0
+                        : (_progress.blocksTotal == 0
+                              ? null
+                              : _progress.fraction),
+                    color: accent,
+                    center: _RingCenter(
+                      progress: _progress,
+                      done: done,
+                      accent: accent,
+                    ),
+                  ),
+                )
+              else
+                _FailurePanel(message: _error!, keyFailure: _keyFailure),
+
+              const SizedBox(height: 26),
+              _StageList(progress: _progress, done: done, failed: failed),
+              const SizedBox(height: 22),
+              _MetricsStrip(
+                elapsed: _elapsed,
+                result: _result,
+                progress: _progress,
+              ),
             ],
           ),
         ),
@@ -342,7 +344,9 @@ class _FailurePanel extends StatelessWidget {
           Row(
             children: <Widget>[
               Icon(
-                keyFailure ? Icons.key_off_outlined : Icons.warning_amber_outlined,
+                keyFailure
+                    ? Icons.key_off_outlined
+                    : Icons.warning_amber_outlined,
                 size: 17,
                 color: FortiColors.danger,
               ),
@@ -407,7 +411,10 @@ class _StageList extends StatelessWidget {
             ? 'Downloading from the cloud'
             : 'Downloading $blocks piece${blocks == 1 ? '' : 's'}',
       ),
-      const _StageSpec(RestoreStage.decrypting, 'Unlocking with your passphrase'),
+      const _StageSpec(
+        RestoreStage.decrypting,
+        'Unlocking with your passphrase',
+      ),
       _StageSpec(
         RestoreStage.assembling,
         progress.currentFile.isEmpty
@@ -582,7 +589,9 @@ class _MetricsStrip extends StatelessWidget {
                 StatusPill(
                   // 60s is the product's stated recovery target for a single
                   // snapshot restore.
-                  label: elapsed.inSeconds <= 60 ? 'Within target' : 'Over target',
+                  label: elapsed.inSeconds <= 60
+                      ? 'Within target'
+                      : 'Over target',
                   color: elapsed.inSeconds <= 60
                       ? FortiColors.success
                       : FortiColors.warning,

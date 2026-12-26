@@ -46,9 +46,18 @@ class OverviewTab extends StatelessWidget {
                 spacing: gap,
                 runSpacing: gap,
                 children: <Widget>[
-                  SizedBox(width: cardWidth, child: _SavingsCard(dash: dash)),
-                  SizedBox(width: cardWidth, child: _FreshnessCard(dash: dash)),
-                  SizedBox(width: cardWidth, child: _ThreatsCard(dash: dash)),
+                  SizedBox(
+                    width: cardWidth,
+                    child: _SavingsCard(dash: dash),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: _FreshnessCard(dash: dash),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: _ThreatsCard(dash: dash),
+                  ),
                 ],
               );
             },
@@ -174,7 +183,8 @@ class _FreshnessCard extends StatelessWidget {
 
     return _MetricCard(
       label: 'Last backup',
-      hint: 'recovery point objective · ${DashboardProvider.rpoTarget.inHours}h target',
+      hint:
+          'recovery point objective · ${DashboardProvider.rpoTarget.inHours}h target',
       value: since == null ? 'Never' : formatRelative(latest!.timestamp),
       icon: healthy ? Icons.verified_outlined : Icons.warning_amber_outlined,
       accent: accent,
@@ -406,7 +416,9 @@ class _RecentActivityTable extends StatelessWidget {
                     DataColumn(label: Text('SAVED')),
                     DataColumn(label: Text('RESULT')),
                   ],
-                  rows: rows.map((Snapshot s) => _row(context, dash, s)).toList(),
+                  rows: rows
+                      .map((Snapshot s) => _row(context, dash, s))
+                      .toList(),
                 ),
               ),
             ),
@@ -536,14 +548,16 @@ class _FirstRunPanel extends StatelessWidget {
                 const _Step(
                   number: '1',
                   title: 'Open the FortiBackup desktop agent',
-                  body: 'Sign in with this same account so both see the '
+                  body:
+                      'Sign in with this same account so both see the '
                       'same protected files.',
                 ),
                 const SizedBox(height: 18),
                 const _Step(
                   number: '2',
                   title: 'Pick a folder and set a passphrase',
-                  body: 'Then press Backup Now. Your files are encrypted on '
+                  body:
+                      'Then press Backup Now. Your files are encrypted on '
                       'your computer before they leave it.',
                 ),
                 const SizedBox(height: 26),
@@ -588,11 +602,7 @@ class _FirstRunPanel extends StatelessWidget {
 }
 
 class _Step extends StatelessWidget {
-  const _Step({
-    required this.number,
-    required this.title,
-    required this.body,
-  });
+  const _Step({required this.number, required this.title, required this.body});
 
   final String number;
   final String title;
